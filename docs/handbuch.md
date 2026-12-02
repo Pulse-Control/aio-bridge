@@ -2,6 +2,8 @@
 
 Dieses Handbuch beschreibt den vollständigen Funktionsumfang. In VS Code öffnet es der Befehl **AIO Bridge: Handbuch öffnen**. Die Änderungen je Version stehen im Changelog der Erweiterung.
 
+Die Oberfläche und dieses Handbuch gibt es auf Deutsch und Englisch. AIO Bridge richtet sich nach der Anzeigesprache von VS Code: Deutsch bei deutscher Anzeigesprache, sonst Englisch. Die Einstellung `aioBridge.language` legt die Sprache unabhängig davon fest (`auto`, `de` oder `en`). Eine Änderung gilt für neu geöffnete AIO-Bridge-Tabs und Dialoge; Befehlstitel in der Befehlspalette folgen immer der Anzeigesprache von VS Code. Gespeicherte Tabs, Verbindungen, Spaltenbreiten und Sortierungen bleiben beim Sprachwechsel erhalten.
+
 ## Funktionsumfang
 
 - AWS CloudWatch mit Profilen, SSO, Rollenübernahme, Logs/Live Tail, Logs Insights, Metrikdiagrammen, Alarmen, Dashboards und API-Arbeitsbereich für 13 AWS-Dienste

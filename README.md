@@ -4,9 +4,9 @@
 
 AIO Bridge is a dual-pane explorer for Visual Studio Code. Each pane has its own tabs and can show local folders, SFTP servers, HashiCorp Vault, Kubernetes, AWS CloudWatch, Sentry, KeePass databases or Microsoft Entra ID. You browse, compare and copy between both sides without leaving the editor.
 
-> The user interface and the built-in manual are currently available in German only.
+> The user interface and the built-in manual are available in English and German. AIO Bridge follows the display language of VS Code; the setting `aioBridge.language` selects a language explicitly.
 
-![AIO Bridge with a local project folder on the left and an SFTP server on the right](https://raw.githubusercontent.com/Pulse-Control/aio-bridge/main/docs/screenshots/files-sftp.png)
+![AIO Bridge with a local project folder on the left and an SFTP server on the right](https://raw.githubusercontent.com/Pulse-Control/aio-bridge/main/docs/screenshots/en/files-sftp.png)
 
 *Screenshots show example data.*
 
@@ -32,7 +32,7 @@ AIO Bridge is a dual-pane explorer for Visual Studio Code. Each pane has its own
 - Recursive search for secret paths, keys and optionally values.
 - Secrets open as a key-value table. Values stay hidden until revealed and can be copied or edited as JSON.
 
-![Vault folder next to a secret shown as a key-value table with hidden values](https://raw.githubusercontent.com/Pulse-Control/aio-bridge/main/docs/screenshots/vault-secret.png)
+![Vault folder next to a secret shown as a key-value table with hidden values](https://raw.githubusercontent.com/Pulse-Control/aio-bridge/main/docs/screenshots/en/vault-secret.png)
 
 **Kubernetes**
 
@@ -43,7 +43,7 @@ AIO Bridge is a dual-pane explorer for Visual Studio Code. Each pane has its own
 - Operations with preview and confirmation: start, stop, scale, restart, pause rollouts, run CronJobs, cordon nodes.
 - Container terminals and managed port forwarding.
 
-![Kubernetes pod list with resource warnings next to live container logs](https://raw.githubusercontent.com/Pulse-Control/aio-bridge/main/docs/screenshots/kubernetes.png)
+![Kubernetes pod list with resource warnings next to live container logs](https://raw.githubusercontent.com/Pulse-Control/aio-bridge/main/docs/screenshots/en/kubernetes.png)
 
 **AWS CloudWatch**
 
@@ -52,7 +52,7 @@ AIO Bridge is a dual-pane explorer for Visual Studio Code. Each pane has its own
 - Logs Insights with query templates, metrics charts, alarms and dashboards.
 - API workspace for 13 AWS observability services. Write actions are disabled until you enable them for a connection.
 
-![CloudWatch error overview next to the log view with an expanded entry](https://raw.githubusercontent.com/Pulse-Control/aio-bridge/main/docs/screenshots/cloudwatch-logs.png)
+![CloudWatch error overview next to the log view with an expanded entry](https://raw.githubusercontent.com/Pulse-Control/aio-bridge/main/docs/screenshots/en/cloudwatch-logs.png)
 
 **Sentry**
 
@@ -60,7 +60,7 @@ AIO Bridge is a dual-pane explorer for Visual Studio Code. Each pane has its own
 - Open a stack frame in GitHub or in a local checkout. Link a project to a Kubernetes deployment.
 - Issue changes such as resolve, mute or assign are optional and disabled by default.
 
-![Sentry issue list next to an issue with its stack trace](https://raw.githubusercontent.com/Pulse-Control/aio-bridge/main/docs/screenshots/sentry-issues.png)
+![Sentry issue list next to an issue with its stack trace](https://raw.githubusercontent.com/Pulse-Control/aio-bridge/main/docs/screenshots/en/sentry-issues.png)
 
 **KeePass**
 
@@ -68,7 +68,7 @@ AIO Bridge is a dual-pane explorer for Visual Studio Code. Each pane has its own
 - Groups, search, entry editor, protected fields, attachments, history and TOTP.
 - Use entries as credentials for SFTP and Vault connections. Automatic locking after inactivity.
 
-![KeePass group next to an entry with protected fields, attachments and TOTP](https://raw.githubusercontent.com/Pulse-Control/aio-bridge/main/docs/screenshots/keepass.png)
+![KeePass group next to an entry with protected fields, attachments and TOTP](https://raw.githubusercontent.com/Pulse-Control/aio-bridge/main/docs/screenshots/en/keepass.png)
 
 **Microsoft Entra ID**
 
@@ -82,10 +82,10 @@ AIO Bridge is a dual-pane explorer for Visual Studio Code. Each pane has its own
 
 ## Getting started
 
-1. Install the extension and click the **AIO Bridge** icon in the editor title bar, or run **AIO Bridge: Öffnen oder aktivieren** from the Command Palette. Both panes start with local folders.
-2. Run **AIO Bridge: Verbindung hinzufügen** or use the connection selector in a pane to add SFTP, Vault, Kubernetes, CloudWatch, Sentry, KeePass or Entra ID.
+1. Install the extension and click the **AIO Bridge** icon in the editor title bar, or run **AIO Bridge: Open or activate** from the Command Palette. Both panes start with local folders.
+2. Run **AIO Bridge: Add connection** or use the connection selector in a pane to add SFTP, Vault, Kubernetes, CloudWatch, Sentry, KeePass or Entra ID.
 3. Use **＋** in the tab bar for more tabs and the arrows on entries to copy to the other side.
-4. **AIO Bridge: Handbuch öffnen** shows the complete manual inside VS Code.
+4. **AIO Bridge: Open manual** shows the complete manual inside VS Code.
 
 ## Requirements
 
@@ -133,6 +133,8 @@ AIO Bridge ist ein Zwei-Fenster-Explorer für Visual Studio Code. Jede Seite hat
 ![AIO Bridge mit lokalem Projektordner links und SFTP-Server rechts](https://raw.githubusercontent.com/Pulse-Control/aio-bridge/main/docs/screenshots/files-sftp.png)
 
 *Die Bildschirmfotos zeigen Beispieldaten.*
+
+> Oberfläche und Handbuch gibt es auf Deutsch und Englisch. AIO Bridge richtet sich nach der Anzeigesprache von VS Code; die Einstellung `aioBridge.language` legt die Sprache fest.
 
 ### Funktionen
 

@@ -2,6 +2,12 @@
 
 Release notes are maintained in German. / Die Versionshinweise werden auf Deutsch gepflegt.
 
+## 0.1.124
+
+Die Oberfläche gibt es jetzt auf Deutsch und Englisch: alle Ansichten, Dialoge, Menüs, Meldungen, Befehlstitel und Einstellungsbeschreibungen. AIO Bridge richtet sich nach der Anzeigesprache von VS Code (Deutsch bei deutscher Anzeigesprache, sonst Englisch). Die neue Einstellung `aioBridge.language` legt die Sprache fest (`auto`, `de`, `en`); sie gilt für neu geöffnete Tabs und Dialoge. Zahlen und Datumsangaben folgen der gewählten Sprache.
+
+**AIO Bridge: Handbuch öffnen** zeigt das Handbuch in der aktiven Sprache; das englische Handbuch ist neu. Gespeicherte Spaltenbreiten, Spaltenreihenfolgen, Sortierungen, Tabs und Verbindungen bleiben beim Sprachwechsel erhalten. Die deutschen Texte sind unverändert.
+
 ## 0.1.123
 
 Bessere Auffindbarkeit im Marketplace: Der Anzeigename lautet **AIO Bridge – Dual-Pane File Manager for SFTP, Kubernetes, Vault**, dazu kommen weitere englische und deutsche Schlagwörter. Befehle, Tab-Titel und Bedienung heißen unverändert **AIO Bridge**.
