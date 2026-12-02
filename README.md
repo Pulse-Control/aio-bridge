@@ -6,6 +6,10 @@ AIO Bridge is a dual-pane explorer for Visual Studio Code. Each pane has its own
 
 > The user interface and the built-in manual are currently available in German only.
 
+![AIO Bridge with a local project folder on the left and an SFTP server on the right](https://raw.githubusercontent.com/Pulse-Control/aio-bridge/main/docs/screenshots/files-sftp.png)
+
+*Screenshots show example data.*
+
 ## Features
 
 **Two panes, many tabs**
@@ -28,6 +32,8 @@ AIO Bridge is a dual-pane explorer for Visual Studio Code. Each pane has its own
 - Recursive search for secret paths, keys and optionally values.
 - Secrets open as a key-value table. Values stay hidden until revealed and can be copied or edited as JSON.
 
+![Vault folder next to a secret shown as a key-value table with hidden values](https://raw.githubusercontent.com/Pulse-Control/aio-bridge/main/docs/screenshots/vault-secret.png)
+
 **Kubernetes**
 
 - kubeconfig contexts per tab, navigation through namespaces, workloads, pods and cluster resources.
@@ -37,6 +43,8 @@ AIO Bridge is a dual-pane explorer for Visual Studio Code. Each pane has its own
 - Operations with preview and confirmation: start, stop, scale, restart, pause rollouts, run CronJobs, cordon nodes.
 - Container terminals and managed port forwarding.
 
+![Kubernetes pod list with resource warnings next to live container logs](https://raw.githubusercontent.com/Pulse-Control/aio-bridge/main/docs/screenshots/kubernetes.png)
+
 **AWS CloudWatch**
 
 - Profiles, SSO sign-in, role assumption and region per tab.
@@ -44,17 +52,23 @@ AIO Bridge is a dual-pane explorer for Visual Studio Code. Each pane has its own
 - Logs Insights with query templates, metrics charts, alarms and dashboards.
 - API workspace for 13 AWS observability services. Write actions are disabled until you enable them for a connection.
 
+![CloudWatch error overview next to the log view with an expanded entry](https://raw.githubusercontent.com/Pulse-Control/aio-bridge/main/docs/screenshots/cloudwatch-logs.png)
+
 **Sentry**
 
 - Projects, issues, events with stack traces, breadcrumbs and tags, releases and deployments.
 - Open a stack frame in GitHub or in a local checkout. Link a project to a Kubernetes deployment.
 - Issue changes such as resolve, mute or assign are optional and disabled by default.
 
+![Sentry issue list next to an issue with its stack trace](https://raw.githubusercontent.com/Pulse-Control/aio-bridge/main/docs/screenshots/sentry-issues.png)
+
 **KeePass**
 
 - Open KDBX 3 and KDBX 4 databases with password and/or key file.
 - Groups, search, entry editor, protected fields, attachments, history and TOTP.
 - Use entries as credentials for SFTP and Vault connections. Automatic locking after inactivity.
+
+![KeePass group next to an entry with protected fields, attachments and TOTP](https://raw.githubusercontent.com/Pulse-Control/aio-bridge/main/docs/screenshots/keepass.png)
 
 **Microsoft Entra ID**
 
@@ -116,6 +130,10 @@ E-mail: pulsecontrol.support@gmail.com
 
 AIO Bridge ist ein Zwei-Fenster-Explorer für Visual Studio Code. Jede Seite hat eigene Tabs und zeigt lokale Ordner, SFTP-Server, HashiCorp Vault, Kubernetes, AWS CloudWatch, Sentry, KeePass-Datenbanken oder Microsoft Entra ID. Durchsuchen, Vergleichen und Kopieren zwischen beiden Seiten gelingt, ohne den Editor zu verlassen.
 
+![AIO Bridge mit lokalem Projektordner links und SFTP-Server rechts](https://raw.githubusercontent.com/Pulse-Control/aio-bridge/main/docs/screenshots/files-sftp.png)
+
+*Die Bildschirmfotos zeigen Beispieldaten.*
+
 ### Funktionen
 
 **Zwei Fenster, viele Tabs**
@@ -138,6 +156,8 @@ AIO Bridge ist ein Zwei-Fenster-Explorer für Visual Studio Code. Jede Seite hat
 - Rekursive Suche nach Secret-Pfaden, Keys und optional Values.
 - Secrets öffnen sich als Key-Value-Tabelle. Werte bleiben verdeckt, bis sie eingeblendet werden, und lassen sich kopieren oder als JSON bearbeiten.
 
+![Vault-Ordner neben einem Secret als Key-Value-Tabelle mit verdeckten Werten](https://raw.githubusercontent.com/Pulse-Control/aio-bridge/main/docs/screenshots/vault-secret.png)
+
 **Kubernetes**
 
 - kubeconfig-Kontexte je Tab, Navigation durch Namespaces, Workloads, Pods und Cluster-Ressourcen.
@@ -147,6 +167,8 @@ AIO Bridge ist ein Zwei-Fenster-Explorer für Visual Studio Code. Jede Seite hat
 - Betriebsaktionen mit Vorschau und Bestätigung: Starten, Stoppen, Skalieren, Neustart, Rollout pausieren, CronJobs ausführen, Nodes sperren.
 - Container-Terminals und verwaltete Port-Weiterleitungen.
 
+![Kubernetes-Podliste mit Ressourcenwarnungen neben Live-Logs eines Containers](https://raw.githubusercontent.com/Pulse-Control/aio-bridge/main/docs/screenshots/kubernetes.png)
+
 **AWS CloudWatch**
 
 - Profile, SSO-Anmeldung, Rollenübernahme und Region je Tab.
@@ -154,17 +176,23 @@ AIO Bridge ist ein Zwei-Fenster-Explorer für Visual Studio Code. Jede Seite hat
 - Logs Insights mit Suchvorlagen, Metrikdiagramme, Alarme und Dashboards.
 - API-Arbeitsbereich für 13 AWS-Dienste. Schreibaktionen bleiben gesperrt, bis sie für eine Verbindung freigegeben werden.
 
+![CloudWatch-Fehlerübersicht neben der Logansicht mit aufgeklapptem Eintrag](https://raw.githubusercontent.com/Pulse-Control/aio-bridge/main/docs/screenshots/cloudwatch-logs.png)
+
 **Sentry**
 
 - Projekte, Issues, Ereignisse mit Stacktrace, Breadcrumbs und Tags, Releases und Deployments.
 - Stackframes in GitHub oder im lokalen Checkout öffnen. Projekte mit einem Kubernetes-Deployment verknüpfen.
 - Änderungen an Issues wie Beheben, Stummschalten oder Zuweisen sind optional und standardmäßig ausgeschaltet.
 
+![Sentry-Issueliste neben einem Issue mit Stacktrace](https://raw.githubusercontent.com/Pulse-Control/aio-bridge/main/docs/screenshots/sentry-issues.png)
+
 **KeePass**
 
 - KDBX-3- und KDBX-4-Datenbanken mit Passwort und/oder Schlüsseldatei öffnen.
 - Gruppen, Suche, Eintragseditor, geschützte Felder, Anhänge, Historie und TOTP.
 - Einträge als Zugangsdaten für SFTP- und Vault-Verbindungen verwenden. Automatisches Sperren bei Inaktivität.
+
+![KeePass-Gruppe neben einem Eintrag mit geschützten Feldern, Anhängen und TOTP](https://raw.githubusercontent.com/Pulse-Control/aio-bridge/main/docs/screenshots/keepass.png)
 
 **Microsoft Entra ID**
 

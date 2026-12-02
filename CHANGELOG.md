@@ -2,6 +2,10 @@
 
 Release notes are maintained in German. / Die Versionshinweise werden auf Deutsch gepflegt.
 
+## 0.1.122
+
+Die Marketplace-Seite zeigt Bildschirmfotos zu Dateien und SFTP, Kubernetes, CloudWatch, Vault, Sentry und KeePass; alle Aufnahmen enthalten Beispieldaten. In CloudWatch hat die Schaltfläche **Alarme** wieder ihr Symbol.
+
 ## 0.1.121
 
 Die Marketplace-Seite enthält ein Impressum (englisch **Legal notice**) und einen Verweis auf die Seite für Fragen und Fehlermeldungen. Das Manifest verlinkt das öffentliche Projekt `github.com/Pulse-Control/aio-bridge` als Repository, Startseite und Adresse für Fehlermeldungen. Funktionen und Bedienung sind unverändert.
