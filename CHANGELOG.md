@@ -2,6 +2,10 @@
 
 Release notes are maintained in German. / Die Versionshinweise werden auf Deutsch gepflegt.
 
+## 0.1.123
+
+Bessere Auffindbarkeit im Marketplace: Der Anzeigename lautet **AIO Bridge – Dual-Pane File Manager for SFTP, Kubernetes, Vault**, dazu kommen weitere englische und deutsche Schlagwörter. Befehle, Tab-Titel und Bedienung heißen unverändert **AIO Bridge**.
+
 ## 0.1.122
 
 Die Marketplace-Seite zeigt Bildschirmfotos zu Dateien und SFTP, Kubernetes, CloudWatch, Vault, Sentry und KeePass; alle Aufnahmen enthalten Beispieldaten. In CloudWatch hat die Schaltfläche **Alarme** wieder ihr Symbol.
