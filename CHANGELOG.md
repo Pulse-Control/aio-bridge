@@ -2,6 +2,43 @@
 
 Release notes are maintained in German. / Die Versionshinweise werden auf Deutsch gepflegt.
 
+## 0.1.126
+
+Eingaben und Auswahllisten erscheinen jetzt als Formular direkt im AIO-Bridge-Tab über der Liste des betroffenen Fensters statt in der Eingabezeile oben in VS Code.
+
+- Dateifenster: Umbenennen, Duplizieren, **Neuer Ordner** (lokal und SFTP), **Neue Datei**, **Tab umbenennen**, Auswahl des Workspace-Ordners und Synchronisationsvorschau.
+- Kubernetes: Skalieren, Container und Shell für das Terminal, Port-Weiterleitung (Zielport und lokaler Port in einem Formular) und Vergleichsziel (Namespace und Name in einem Formular).
+- Sentry: Issue zuweisen, Kubernetes-Zuordnung und Quellcode-Zuordnung jeweils als ein Formular, Auswahl von GitHub-Repository, -Branch und -Datei.
+- KeePass: Gruppe anlegen, Umbenennen, Verschieben und Wiederherstellen.
+- CloudWatch: MFA-Code (Passwortfeld, wird nicht gespeichert) und Auswahl der Verbindung für den Dashboard-Vergleich.
+- Entra: Manifest-Ziel, lokale Manifeste, Suchansicht speichern, öffnen und entfernen.
+- Befehlspalette: Verbindung bearbeiten, löschen oder als Vorlage verwenden und **Client-/Objekt-ID in Entra nachschlagen** fragen im geöffneten AIO-Bridge-Tab nach.
+- Verbindungsdialog: Der KeePass-Verweis wird über eine Liste direkt im Dialog gewählt (Datenbank, Eintrag, Feld).
+
+Die Formulare reagieren auf Enter und Escape, geben den Fokus zurück, zeigen Fehler am betroffenen Feld, sperren sich während der Prüfung gegen doppeltes Absenden und melden die Prüfung in der festen Statuszeile. Ein Tab- oder Verzeichniswechsel verwirft ein offenes Formular. Bestätigungsdialoge und die Dateiauswahl des Systems bleiben unverändert.
+
+## 0.1.125
+
+Layout in beiden Sprachen überarbeitet. Alle Ansichten wurden auf Deutsch und Englisch bei drei Fensterbreiten vermessen und verglichen; wo englische Beschriftungen schlechter passten als deutsche, ist das behoben.
+
+- Tabs: Lange Tab-Titel werden mit Auslassungspunkten gekürzt und behalten ihren Schließen-Knopf, statt unter die Schaltfläche für neue Tabs zu rutschen.
+- Sentry: Datum und Zähler in der Issueliste bleiben in einer Zeile, die Statusmarken stehen kompakter; die englische Marke für offene Issues heißt **Open**. In schmalen Fenstern stehen Titel und Aktionen zusammen, die Filter darunter.
+- Kubernetes: Die Schaltflächen der Logansicht brechen gemeinsam um; die Marken **Ressourcen knapp/kritisch** in der Nodes-Liste brechen nicht mehr im Wort um.
+- CloudWatch: Lange Fehlertypen, Metriknamen und Alarmzustände brechen an Wortgrenzen um, Zahlen bleiben ganz. Die Meldung **CloudWatch nicht verfügbar** zeigt wieder ein Symbol. Englische Zählform für Loggruppen korrigiert.
+- KeePass: Die Knöpfe bei Dateianhängen und Sicherungen sind neutral statt in der Hauptfarbe, Größenangaben brechen nicht mehr zwischen Zahl und Einheit um, das Notizfeld hat in beiden Sprachen dieselbe Höhe.
+- Entra: Kurze Tabellenspalten zerfallen nicht mehr mitten im Wort, das Datum in Anmelde- und Überwachungsprotokollen steht zweizeilig wie in den übrigen Datumsspalten, einige englische Texte sind kürzer.
+- Vault: Während einer laufenden Suche behält das Suchfeld eine Mindestbreite.
+- Verbindungsdialog: Aufklappbare Abschnitte haben Abstand zur nächsten Beschriftung; die Durchsuchen-Schaltfläche ist so hoch wie das Eingabefeld.
+- Dateifenster: Bei halber Breite behält das Pfadfeld eine Mindestbreite, die Aktionsschaltflächen rücken dann in eine zweite Zeile. Die Dateiliste braucht weniger Mindestbreite. Nach einem Ladefehler oder einer Anmeldeaufforderung verschwindet der Ladehinweis (lokal, SFTP und Vault).
+
+Weitere Korrekturen:
+
+- CloudWatch: Loggruppen, Dashboards und die Statuszeile von Logs Insights zeigen lesbare Größen (genauer Wert im Tooltip), Zahlenformate folgen der gewählten Sprache. Während einer laufenden SSO-Anmeldung erscheint der Hinweis nicht mehr zusätzlich als Kasten; die feste Statuszeile zeigt die Anmeldung auch an, wenn sie aus der Fehleransicht gestartet wurde. Die Alarmliste bleibt in schmalen Fenstern lesbar und scrollt bei Bedarf quer.
+- KeePass: Der Editor beschriftet das Feld für die TOTP-Konfiguration wie die Eintragsansicht; die Fehlermeldung im Editor schließt bündig mit den Feldern ab; die TOTP-Zeile bricht in schmalen Fenstern als Gruppe um.
+- Entra: Tabellen halten ganze Wörter zusammen, solange das keine zusätzliche Breite und kaum Höhe kostet; der Suchfortschritt nennt den Bereich mit seinem Namen statt mit dem internen Schlüssel.
+- Kubernetes: Die Spaltenüberschrift **Node / Cluster** steht höchstens zweizeilig.
+- Handbuch: veraltete Versionsangabe und rechnerbezogene Hinweise entfernt.
+
 ## 0.1.124
 
 Die Oberfläche gibt es jetzt auf Deutsch und Englisch: alle Ansichten, Dialoge, Menüs, Meldungen, Befehlstitel und Einstellungsbeschreibungen. AIO Bridge richtet sich nach der Anzeigesprache von VS Code (Deutsch bei deutscher Anzeigesprache, sonst Englisch). Die neue Einstellung `aioBridge.language` legt die Sprache fest (`auto`, `de`, `en`); sie gilt für neu geöffnete Tabs und Dialoge. Zahlen und Datumsangaben folgen der gewählten Sprache.
