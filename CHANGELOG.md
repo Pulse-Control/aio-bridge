@@ -2,6 +2,14 @@
 
 Release notes are maintained in German. / Die Versionshinweise werden auf Deutsch gepflegt.
 
+## 0.1.127
+
+- Sentry-Verbindungsdialog: Unter dem Hinweis zum API-Token führt der Link **API-Token auf … erstellen** direkt zur Seite der eingetragenen Sentry-Installation, auf der ein persönlicher Token angelegt wird. Der Link folgt der Sentry-URL während der Eingabe, berücksichtigt ein URL-Präfix eigener Installationen und verweist bei regionalen Cloud-Adressen auf sentry.io. Die benötigten Token-Rechte stehen jetzt als Stichpunktliste untereinander.
+- Kubernetes-Logs: Ohne Logzeilen blieb bei **Live** dauerhaft „Logs werden geladen …“ stehen. Der Logbereich sagt jetzt, dass im gewählten Zeitraum bisher keine Zeilen vorliegen und neue automatisch erscheinen; nach beendetem Abruf schlägt er einen längeren Zeitraum unter **Seit** vor. Passt keine geladene Zeile zum Textfilter oder zur Quellenauswahl, steht auch das dort.
+- Kurze Einführung beim ersten Öffnen: Fünf Hinweis-Bubbles zeigen nacheinander auf Verbindungsauswahl, Tabs, Pfadzeile, Liste und Kopieren auf die andere Seite. Blättern mit **Weiter**/**Zurück** oder den Pfeiltasten, Beenden mit **Überspringen** oder Escape. Der neue Befehl **AIO Bridge: Einführung anzeigen** wiederholt sie. Auch bestehende Installationen sehen die Einführung nach dem Update einmal.
+- Der Startbutton **AIO Bridge** in der Statusleiste ist jetzt immer sichtbar, nicht mehr nur bei leerem Editorbereich. Ausblenden lässt er sich per Rechtsklick auf die Statusleiste.
+- Das Symbol **Weitere Aktionen** (drei Punkte) war in Sentry, Entra und den Eintragsmenüs kaum zu erkennen und ist jetzt deutlich sichtbar.
+
 ## 0.1.126
 
 Eingaben und Auswahllisten erscheinen jetzt als Formular direkt im AIO-Bridge-Tab über der Liste des betroffenen Fensters statt in der Eingabezeile oben in VS Code.

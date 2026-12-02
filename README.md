@@ -82,10 +82,10 @@ AIO Bridge is a dual-pane explorer for Visual Studio Code. Each pane has its own
 
 ## Getting started
 
-1. Install the extension and click the **AIO Bridge** icon in the editor title bar, or run **AIO Bridge: Open or activate** from the Command Palette. Both panes start with local folders.
+1. Install the extension and click the **AIO Bridge** icon in the editor title bar, or run **AIO Bridge: Open or activate** from the Command Palette. Both panes start with local folders. On the first start, five short hint bubbles point out the most important controls.
 2. Run **AIO Bridge: Add connection** or use the connection selector in a pane to add SFTP, Vault, Kubernetes, CloudWatch, Sentry, KeePass or Entra ID.
 3. Use **＋** in the tab bar for more tabs and the arrows on entries to copy to the other side.
-4. **AIO Bridge: Open manual** shows the complete manual inside VS Code.
+4. **AIO Bridge: Open manual** shows the complete manual inside VS Code; **AIO Bridge: Show introduction** repeats the hint bubbles.
 
 ## Requirements
 
@@ -208,10 +208,10 @@ AIO Bridge ist ein Zwei-Fenster-Explorer für Visual Studio Code. Jede Seite hat
 
 ### Erste Schritte
 
-1. Erweiterung installieren und das **AIO-Bridge-Symbol** in der Editor-Kopfzeile anklicken oder **AIO Bridge: Öffnen oder aktivieren** über die Befehlspalette ausführen. Beide Fenster starten mit lokalen Ordnern.
+1. Erweiterung installieren und das **AIO-Bridge-Symbol** in der Editor-Kopfzeile anklicken oder **AIO Bridge: Öffnen oder aktivieren** über die Befehlspalette ausführen. Beide Fenster starten mit lokalen Ordnern. Beim ersten Start zeigen fünf kurze Hinweis-Bubbles die wichtigsten Bedienelemente.
 2. **AIO Bridge: Verbindung hinzufügen** ausführen oder die Verbindungsauswahl eines Fensters verwenden, um SFTP, Vault, Kubernetes, CloudWatch, Sentry, KeePass oder Entra ID hinzuzufügen.
 3. **＋** in der Tab-Zeile öffnet weitere Tabs, die Pfeile an den Einträgen kopieren auf die andere Seite.
-4. **AIO Bridge: Handbuch öffnen** zeigt das vollständige Handbuch in VS Code.
+4. **AIO Bridge: Handbuch öffnen** zeigt das vollständige Handbuch in VS Code; **AIO Bridge: Einführung anzeigen** wiederholt die Hinweis-Bubbles.
 
 ### Voraussetzungen
 
