@@ -1,0 +1,220 @@
+# AIO Bridge
+
+**English** · [Deutsch](#deutsch)
+
+AIO Bridge is a dual-pane explorer for Visual Studio Code. Each pane has its own tabs and can show local folders, SFTP servers, HashiCorp Vault, Kubernetes, AWS CloudWatch, Sentry, KeePass databases or Microsoft Entra ID. You browse, compare and copy between both sides without leaving the editor.
+
+> The user interface and the built-in manual are currently available in German only.
+
+## Features
+
+**Two panes, many tabs**
+
+- Independent tabs per side with their own connection and path. Tabs can be pinned, renamed and reordered, and are restored with the window.
+- Adjustable splitter, keyboard navigation, type-to-select, multi-selection and context menus.
+- All tables offer resizable and reorderable columns and sorting by any column.
+
+**Local files and SFTP**
+
+- View files read-only or edit them in the VS Code editor. Remote changes are written back on save.
+- Copy and move files and whole folders between local folders and SFTP servers, or between two servers.
+- Create, rename, duplicate and delete entries, show properties and permissions, compare two files in the diff editor.
+- Sign in with a password, the SSH agent or a private key (OpenSSH or PuTTY PPK).
+
+**HashiCorp Vault**
+
+- KV v1 and v2 with namespaces and mounts selected directly in the pane.
+- Sign in with a token or with OIDC in the browser.
+- Recursive search for secret paths, keys and optionally values.
+- Secrets open as a key-value table. Values stay hidden until revealed and can be copied or edited as JSON.
+
+**Kubernetes**
+
+- kubeconfig contexts per tab, navigation through namespaces, workloads, pods and cluster resources.
+- Status, events, read-only YAML, CPU and memory metrics, manifest comparison.
+- Container and workload logs, live or from the previous instance, with filters and export.
+- Search across namespaces and contexts.
+- Operations with preview and confirmation: start, stop, scale, restart, pause rollouts, run CronJobs, cordon nodes.
+- Container terminals and managed port forwarding.
+
+**AWS CloudWatch**
+
+- Profiles, SSO sign-in, role assumption and region per tab.
+- Log sources with error overview, log search and Live Tail.
+- Logs Insights with query templates, metrics charts, alarms and dashboards.
+- API workspace for 13 AWS observability services. Write actions are disabled until you enable them for a connection.
+
+**Sentry**
+
+- Projects, issues, events with stack traces, breadcrumbs and tags, releases and deployments.
+- Open a stack frame in GitHub or in a local checkout. Link a project to a Kubernetes deployment.
+- Issue changes such as resolve, mute or assign are optional and disabled by default.
+
+**KeePass**
+
+- Open KDBX 3 and KDBX 4 databases with password and/or key file.
+- Groups, search, entry editor, protected fields, attachments, history and TOTP.
+- Use entries as credentials for SFTP and Vault connections. Automatic locking after inactivity.
+
+**Microsoft Entra ID**
+
+- Sign in with your Microsoft account. What you see depends on your read permissions.
+- Users, groups, memberships, app registrations, enterprise applications and role assignments.
+- Expiry dates of certificates and client secrets, sign-in and audit logs.
+
+**Backup**
+
+- Export and import connections, settings and optionally stored passwords and tokens as a single file, encrypted with a passphrase if you want.
+
+## Getting started
+
+1. Install the extension and click the **AIO Bridge** icon in the editor title bar, or run **AIO Bridge: Öffnen oder aktivieren** from the Command Palette. Both panes start with local folders.
+2. Run **AIO Bridge: Verbindung hinzufügen** or use the connection selector in a pane to add SFTP, Vault, Kubernetes, CloudWatch, Sentry, KeePass or Entra ID.
+3. Use **＋** in the tab bar for more tabs and the arrows on entries to copy to the other side.
+4. **AIO Bridge: Handbuch öffnen** shows the complete manual inside VS Code.
+
+## Requirements
+
+- Visual Studio Code 1.90 or newer on the desktop (macOS, Windows or Linux).
+- Kubernetes: `kubectl` and any sign-in helpers referenced by your kubeconfig must be installed.
+- AWS CloudWatch: an AWS profile in your local AWS configuration. SSO profiles are set up with AWS CLI v2.
+- Sentry: an API token for your organization. Opening source in GitHub uses the GitHub sign-in of VS Code.
+- Vault with OIDC: the Vault role must allow the redirect URI `http://localhost:8250/oidc/callback`.
+
+## Security and privacy
+
+- Passwords, tokens and passphrases are stored only in the secret storage of VS Code and only if you choose to save them. Connection settings contain no secrets.
+- AIO Bridge talks directly to the systems you configure. It does not send your data to the publisher or to any other third party.
+- Error reporting is off by default. It only becomes active when you enter the DSN of your own Sentry project and enable it; reports can be previewed before sending.
+- Changing actions on Kubernetes, AWS and Sentry show what will happen and ask for confirmation.
+
+## License
+
+AIO Bridge is free to use, for private and for commercial purposes. Copying, modifying and redistributing the software or its source code is not permitted. The full terms are in the license file shipped with the extension.
+
+HashiCorp Vault, Kubernetes, Amazon Web Services, Sentry, KeePass, GitHub and Microsoft Entra ID are trademarks of their respective owners. AIO Bridge is an independent project and is not affiliated with or endorsed by them.
+
+## Support
+
+Questions, bug reports and feature requests: [github.com/Pulse-Control/aio-bridge/issues](https://github.com/Pulse-Control/aio-bridge/issues)
+
+## Legal notice
+
+Information according to § 5 DDG (Germany):
+
+Ralf Sommer<br>
+c/o POSTFLEX PFX-854-949<br>
+Emsdettener Straße 10<br>
+48268 Greven<br>
+Germany
+
+E-mail: pulsecontrol.support@gmail.com
+
+---
+
+## Deutsch
+
+AIO Bridge ist ein Zwei-Fenster-Explorer für Visual Studio Code. Jede Seite hat eigene Tabs und zeigt lokale Ordner, SFTP-Server, HashiCorp Vault, Kubernetes, AWS CloudWatch, Sentry, KeePass-Datenbanken oder Microsoft Entra ID. Durchsuchen, Vergleichen und Kopieren zwischen beiden Seiten gelingt, ohne den Editor zu verlassen.
+
+### Funktionen
+
+**Zwei Fenster, viele Tabs**
+
+- Unabhängige Tabs je Seite mit eigener Verbindung und eigenem Pfad. Tabs lassen sich anpinnen, umbenennen und sortieren und werden mit dem Fenster wiederhergestellt.
+- Verschiebbarer Splitter, Tastaturnavigation, Auswahl beim Tippen, Mehrfachauswahl und Kontextmenüs.
+- Alle Tabellen bieten verstellbare Spaltenbreiten, verschiebbare Spalten und Sortierung über jeden Spaltenkopf.
+
+**Lokale Dateien und SFTP**
+
+- Dateien schreibgeschützt ansehen oder im VS-Code-Editor bearbeiten. Änderungen an entfernten Dateien werden beim Speichern zurückgeschrieben.
+- Dateien und ganze Ordner zwischen lokalen Ordnern und SFTP-Servern oder zwischen zwei Servern kopieren und verschieben.
+- Einträge anlegen, umbenennen, duplizieren und löschen, Eigenschaften und Rechte anzeigen, zwei Dateien im Diffeditor vergleichen.
+- Anmeldung mit Passwort, SSH-Agent oder privatem Schlüssel (OpenSSH oder PuTTY-PPK).
+
+**HashiCorp Vault**
+
+- KV v1 und v2 mit Namespaces und Mounts direkt im Fenster.
+- Anmeldung mit Token oder per OIDC im Browser.
+- Rekursive Suche nach Secret-Pfaden, Keys und optional Values.
+- Secrets öffnen sich als Key-Value-Tabelle. Werte bleiben verdeckt, bis sie eingeblendet werden, und lassen sich kopieren oder als JSON bearbeiten.
+
+**Kubernetes**
+
+- kubeconfig-Kontexte je Tab, Navigation durch Namespaces, Workloads, Pods und Cluster-Ressourcen.
+- Status, Events, schreibgeschütztes YAML, CPU- und Speichermetriken, Manifestvergleich.
+- Container- und Workload-Logs, live oder aus der vorherigen Instanz, mit Filtern und Export.
+- Suche über Namespaces und Kontexte.
+- Betriebsaktionen mit Vorschau und Bestätigung: Starten, Stoppen, Skalieren, Neustart, Rollout pausieren, CronJobs ausführen, Nodes sperren.
+- Container-Terminals und verwaltete Port-Weiterleitungen.
+
+**AWS CloudWatch**
+
+- Profile, SSO-Anmeldung, Rollenübernahme und Region je Tab.
+- Logquellen mit Fehlerübersicht, Logsuche und Live Tail.
+- Logs Insights mit Suchvorlagen, Metrikdiagramme, Alarme und Dashboards.
+- API-Arbeitsbereich für 13 AWS-Dienste. Schreibaktionen bleiben gesperrt, bis sie für eine Verbindung freigegeben werden.
+
+**Sentry**
+
+- Projekte, Issues, Ereignisse mit Stacktrace, Breadcrumbs und Tags, Releases und Deployments.
+- Stackframes in GitHub oder im lokalen Checkout öffnen. Projekte mit einem Kubernetes-Deployment verknüpfen.
+- Änderungen an Issues wie Beheben, Stummschalten oder Zuweisen sind optional und standardmäßig ausgeschaltet.
+
+**KeePass**
+
+- KDBX-3- und KDBX-4-Datenbanken mit Passwort und/oder Schlüsseldatei öffnen.
+- Gruppen, Suche, Eintragseditor, geschützte Felder, Anhänge, Historie und TOTP.
+- Einträge als Zugangsdaten für SFTP- und Vault-Verbindungen verwenden. Automatisches Sperren bei Inaktivität.
+
+**Microsoft Entra ID**
+
+- Anmeldung mit dem Microsoft-Konto. Sichtbar ist, was die eigenen Leserechte erlauben.
+- Benutzer, Gruppen, Mitgliedschaften, App-Registrierungen, Unternehmensanwendungen und Rollenzuweisungen.
+- Ablaufdaten von Zertifikaten und Client-Secrets, Anmelde- und Überwachungsprotokolle.
+
+**Sicherung**
+
+- Verbindungen, Einstellungen und auf Wunsch gespeicherte Passwörter und Tokens in eine Datei exportieren und wieder importieren, optional mit Passphrase verschlüsselt.
+
+### Erste Schritte
+
+1. Erweiterung installieren und das **AIO-Bridge-Symbol** in der Editor-Kopfzeile anklicken oder **AIO Bridge: Öffnen oder aktivieren** über die Befehlspalette ausführen. Beide Fenster starten mit lokalen Ordnern.
+2. **AIO Bridge: Verbindung hinzufügen** ausführen oder die Verbindungsauswahl eines Fensters verwenden, um SFTP, Vault, Kubernetes, CloudWatch, Sentry, KeePass oder Entra ID hinzuzufügen.
+3. **＋** in der Tab-Zeile öffnet weitere Tabs, die Pfeile an den Einträgen kopieren auf die andere Seite.
+4. **AIO Bridge: Handbuch öffnen** zeigt das vollständige Handbuch in VS Code.
+
+### Voraussetzungen
+
+- Visual Studio Code ab 1.90 auf dem Desktop (macOS, Windows oder Linux).
+- Kubernetes: `kubectl` und die in der kubeconfig hinterlegten Anmeldeprogramme müssen installiert sein.
+- AWS CloudWatch: ein AWS-Profil in der lokalen AWS-Konfiguration. SSO-Profile werden mit der AWS CLI v2 eingerichtet.
+- Sentry: ein API-Token der Organisation. Das Öffnen von Quellcode in GitHub verwendet die GitHub-Anmeldung von VS Code.
+- Vault mit OIDC: Die Vault-Rolle muss die Redirect-URI `http://localhost:8250/oidc/callback` erlauben.
+
+### Sicherheit und Datenschutz
+
+- Passwörter, Tokens und Passphrasen liegen ausschließlich im Geheimnisspeicher von VS Code und nur, wenn das Speichern gewählt wurde. Die Verbindungseinstellungen enthalten keine Geheimnisse.
+- AIO Bridge spricht direkt mit den eingerichteten Systemen. Es werden keine Daten an den Herausgeber oder andere Dritte gesendet.
+- Fehlerberichte sind standardmäßig ausgeschaltet. Sie werden erst aktiv, wenn die DSN eines eigenen Sentry-Projekts eingetragen und die Funktion eingeschaltet wird; Berichte lassen sich vor dem Senden ansehen.
+- Ändernde Aktionen in Kubernetes, AWS und Sentry zeigen vorab, was geschieht, und verlangen eine Bestätigung.
+
+### Lizenz
+
+AIO Bridge darf kostenlos genutzt werden, privat und geschäftlich. Das Kopieren, Ändern und Weitergeben der Software oder ihres Quellcodes ist nicht gestattet. Die vollständigen Bedingungen stehen in der mitgelieferten Lizenzdatei.
+
+HashiCorp Vault, Kubernetes, Amazon Web Services, Sentry, KeePass, GitHub und Microsoft Entra ID sind Marken ihrer jeweiligen Inhaber. AIO Bridge ist ein unabhängiges Projekt und steht in keiner Verbindung zu ihnen.
+
+### Hilfe und Fehlermeldungen
+
+Fragen, Fehlermeldungen und Wünsche: [github.com/Pulse-Control/aio-bridge/issues](https://github.com/Pulse-Control/aio-bridge/issues)
+
+### Impressum
+
+Angaben gemäß § 5 DDG:
+
+Ralf Sommer<br>
+c/o POSTFLEX PFX-854-949<br>
+Emsdettener Straße 10<br>
+48268 Greven
+
+E-Mail: pulsecontrol.support@gmail.com

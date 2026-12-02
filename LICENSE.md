@@ -1,0 +1,54 @@
+# AIO Bridge – End User License Agreement
+
+Copyright (c) 2026 PulseControl. All rights reserved.
+
+This agreement governs the use of the Visual Studio Code extension "AIO Bridge" including its source code, documentation and assets (the "Software"). By installing or using the Software you accept this agreement. If you do not accept it, do not install or use the Software.
+
+## 1. Permitted use
+
+The licensor grants you a free, non-exclusive, non-transferable and revocable right to install and use the unmodified Software on any number of devices. This right covers private, educational and commercial use, including use by employees and contractors within a company or other organization.
+
+## 2. Restrictions
+
+Unless mandatory law explicitly allows it, you may not
+
+1. copy the Software or parts of it, except for the copies that are technically required to install, run and back up the Software for your own permitted use;
+2. modify, adapt, translate or create derivative works of the Software or parts of it;
+3. use source code, designs or other parts of the Software in other products or projects;
+4. distribute, publish, sublicense, sell, rent, lease or otherwise make the Software or parts of it available to third parties. Pointing others to the official distribution channel is allowed;
+5. reverse engineer, decompile or disassemble the Software;
+6. remove or alter copyright, license or trademark notices.
+
+The fact that source code is technically readable inside the installation package does not grant any rights beyond this agreement.
+
+## 3. Ownership
+
+The Software is licensed, not sold. All rights, title and interest in the Software remain with the licensor. No rights are granted other than those expressly stated in this agreement.
+
+## 4. Third-party components
+
+The Software contains third-party open-source components. They are provided under their own license terms, which are included with the respective components in the installation package. Those terms take precedence for the respective component, and nothing in this agreement limits rights you have under them.
+
+## 5. Third-party services and trademarks
+
+The Software can connect to systems and services that you configure, for example SFTP servers, HashiCorp Vault, Kubernetes, Amazon Web Services, Sentry, GitHub and Microsoft Entra ID. You are responsible for your access rights, for the actions you perform there and for any costs charged by those services. All product names and trademarks belong to their respective owners. The Software is not affiliated with, endorsed by or sponsored by them.
+
+## 6. No warranty
+
+The Software is provided free of charge and "as is", without warranty of any kind, express or implied, including but not limited to warranties of merchantability, fitness for a particular purpose and non-infringement, to the maximum extent permitted by applicable law.
+
+## 7. Limitation of liability
+
+To the maximum extent permitted by applicable law, the licensor is not liable for any damages arising from the use of or the inability to use the Software, including loss of data, loss of profit, service interruption or unintended changes to connected systems. Liability that cannot be excluded or limited under applicable law, such as liability for intent or gross negligence, remains unaffected.
+
+## 8. Termination
+
+This license ends automatically if you violate this agreement. In that case you must stop using the Software and delete all copies. The licensor may publish new versions under different terms; this does not affect versions you already obtained under this agreement.
+
+## 9. Final provisions
+
+If a provision of this agreement is or becomes invalid, the remaining provisions stay in effect.
+
+---
+
+**Kurzfassung auf Deutsch (unverbindlich, maßgeblich ist der englische Text):** AIO Bridge darf kostenlos und unverändert installiert und genutzt werden, privat ebenso wie in Unternehmen. Nicht erlaubt sind das Kopieren über die für Installation, Betrieb und Sicherung nötigen Kopien hinaus, das Ändern, das Weiterverwenden von Quellcode, die Weitergabe oder Veröffentlichung sowie das Zurückentwickeln. Enthaltene Open-Source-Komponenten unterliegen ihren eigenen Lizenzen. Die Software wird ohne Gewährleistung bereitgestellt; die Haftung ist im gesetzlich zulässigen Umfang ausgeschlossen.
