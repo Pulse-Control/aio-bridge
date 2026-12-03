@@ -2,6 +2,41 @@
 
 Release notes are maintained in German. / Die Versionshinweise werden auf Deutsch gepflegt.
 
+## 0.1.128
+
+- **SQLite-Datenbanken** als neue Verbindungsart und eigener Tab: Eine lokale Datenbankdatei öffnet sich per Doppelklick direkt aus der Dateiliste (erkannt am Inhalt, nicht an der Endung), häufig genutzte Datenbanken lassen sich als Verbindung speichern. Tabellen und Ansichten mit Zeilenzahl, Inhalt in Seiten zu 100 Zeilen mit Filter über alle Spalten, Struktur mit Spalten, Indizes und `CREATE`-Anweisung, eigene SQL-Abfragen (höchstens 1.000 Zeilen) und CSV-Export. Die Datei wird nur lesend geöffnet.
+- **Bildbetrachter**: Bilder einschließlich SVG öffnen beim Ansehen in einem eigenen Betrachter; Pfeiltasten, Bild auf/ab und Leertaste blättern durch die Bilder desselben Ordners in der Reihenfolge der Liste, **0**/**1** wechseln zwischen eingepasst und Originalgröße. Die Dateiliste markiert das gezeigte Bild.
+- Neues **Werkzeugmenü** (Button mit drei Strichen) in jedem lokalen und SFTP-Fenster: bündelt die neuen Funktionen, damit die Symbolleiste übersichtlich bleibt.
+- Funktionstasten in Dateilisten: **F2** Umbenennen, **F3** Ansehen, **F4** Bearbeiten, **F5** Kopieren und **F6** Verschieben auf die andere Seite, **F7** Neuer Ordner, **F8**/**Entf** Löschen, **Alt+Pfeil links/rechts** Zurück/Vor.
+- Lokales Löschen verschiebt in den Papierkorb; **Umschalt+Entf** löscht endgültig.
+- Drag-and-drop: Einträge auf das andere Fenster oder auf eine Ordnerzeile ziehen kopiert sie, mit **Umschalt** werden sie verschoben. **In diesen Ordner einfügen** im Kontextmenü eines Ordners.
+- Kopieren, Verschieben, Einfügen und Ablegen zeigen den Fortschritt in der Statuszeile; **Escape** bricht ab.
+- **Stern im Pfadfeld**: ein Klick macht den geöffneten Ordner zum Favoriten oder entfernt ihn.
+- Sortierung in Dateilisten: Ordner bleiben bei jeder Spalte oben; weitere Klicks sortieren gemischt (hohler Pfeil) und stellen schließlich die ursprüngliche Reihenfolge her. Andere Tabellen kennen ebenfalls „ursprünglich“.
+- Spaltenköpfe zeigen beim Überfahren einen Greifstreifen und ein Sortiersymbol statt eines Hand-Cursors; am Greifstreifen erscheint die greifende Hand, und Ziehen dort verschiebt die Spalte zuverlässig.
+- Tooltips erscheinen überall nach einer halben Sekunde (auch im Werkzeugmenü); beim direkten Weiterfahren zum Nachbarelement ohne Pause.
+- Die Knöpfe für Stammverzeichnis und übergeordneten Ordner neben der Laufwerksauswahl sind als Knöpfe erkennbar; „..“ ist ein Pfeil nach oben.
+- Doppelklick öffnet überall in der Dateizeile, nur nicht auf den Aktionsknöpfen.
+- **Umbenennen** direkt in der Zeile (F2 oder Kontextmenü) statt in einem Formular; Fehler erscheinen am Feld.
+- **Im VS Code Explorer anzeigen** ist ausgegraut, wenn der Eintrag außerhalb der geöffneten Workspace-Ordner liegt.
+- Windows: **Eigenschaften** öffnet für lokale Dateien, Ordner und Laufwerke den Eigenschaften-Dialog von Windows.
+- **Ansehen** von Binärdateien: Bilder, Audio und Video in der VS-Code-Vorschau, andere Binärdateien (z. B. DLL, EXE) in einer schreibgeschützten Hex-Ansicht (erste 2 MiB, lokal und SFTP) statt einer Fehlermeldung. UTF-16-Textdateien wie viele Windows-INI-Dateien werden als Text erkannt.
+- Zwischenablage mit Windows-Explorer und macOS-Finder verbunden: in AIO Bridge kopierte oder ausgeschnittene lokale Dateien lassen sich dort einfügen, dort kopierte Dateien fügt Strg/Cmd+V in AIO Bridge ein (auch auf SFTP). Es zählt die jeweils neueste Kopie; im Explorer Ausgeschnittenes wird verschoben.
+- Symbolische Links, Windows-Junctions und Windows-Verknüpfungen (`.lnk`) sind in lokalen und SFTP-Listen an Link-Farbe und Kettensymbol erkennbar; der Tooltip nennt das Ziel.
+- Von einem anderen Programm gesperrte Dateien (EBUSY, etwa `ntuser.dat.LOG1`) bekommen beim Öffnungsversuch ein Schloss und eine Meldung im Fenster statt eines Editorfehlers.
+- Menüs, die per Maus geöffnet werden, markieren keinen Eintrag vorab und zeigen keinen Tooltip, bis die Tastatur benutzt wird.
+- **Dateimaske** (z. B. `*.log;*.txt`) je Tab, **Versteckte Dateien anzeigen** ein/aus, **Zurück**/**Vor** je Tab und **Favoriten** für häufig genutzte Ordner.
+- **Mehrfach umbenennen** (Werkzeugmenü oder **Strg/Cmd+M**) als Arbeitsbereich im Fenster: getrennte Masken für Name und Endung mit Platzhaltern für Zeichenbereiche, Zähler, Datum, Uhrzeit und Ordnername, Suchen und Ersetzen (mehrere Begriffe oder regulärer Ausdruck), Schreibweise, Zähler mit Start, Schritt und Stellen, Vorlagen. Die Live-Vorschau markiert die Änderung, prüft ungültige, doppelte und bereits vergebene Namen, erlaubt das Ausnehmen einzelner Einträge und zählt in der sortierten Reihenfolge. **Letzte Umbenennung rückgängig machen** im Werkzeugmenü.
+- **Ordner vergleichen und abgleichen**: rekursiver Vergleich beider Seiten nach Größe und Zeit, Kopieren fehlender oder älterer Dateien in eine oder beide Richtungen, Liste der Unterschiede mit VS-Code-Vergleich. Es wird nichts gelöscht.
+- **ZIP-Archive** öffnen sich wie schreibgeschützte Ordner; Einträge lassen sich ansehen und herauskopieren.
+- Ausschneiden, Kopieren und Einfügen wie in einem Dateiexplorer: im Werkzeugmenü, mit **Strg/Cmd+X/C/V** und im Kontextmenü. Eingefügt wird in den geöffneten Ordner – auch in einem anderen Tab, auf der anderen Seite oder über Verbindungen hinweg (lokal ↔ SFTP, SFTP ↔ SFTP). Ausgeschnittene Einträge erscheinen blasser; Einfügen verschiebt sie ohne weitere Rückfrage und benennt innerhalb desselben Laufwerks bzw. Servers nur um. Einfügen in den Quellordner legt „Name – Kopie“ an.
+- Ordnergrößen: **Umschalt+Alt+Enter** oder das Werkzeugmenü berechnet die Größe aller Ordner im aktuellen lokalen oder SFTP-Verzeichnis, das Kontextmenü einzelne Ordner. Die Werte erscheinen nacheinander in der Spalte **Größe** und sind sortierbar; die Statuszeile zeigt den Fortschritt, **Escape** bricht ab. Symbolischen Links wird nicht gefolgt, nicht lesbare Unterordner kennzeichnet ein **≥** vor dem Mindestwert.
+- Windows: Neue Ansicht **Dieser PC** mit allen Laufwerken, Bezeichnung, Gesamtgröße und freiem Anteil – erreichbar über **..** im Laufwerksstamm, als erster Eintrag der Laufwerksauswahl oder per Eingabe „Dieser PC“ in der Pfadzeile.
+- Windows: Die Spalte **Mode** zeigt in lokalen Ordnern die Dateiattribute (**r**, **a**, **h**, **s** sowie bei Bedarf **c**, **e**, **l**, **o**, **t**) statt „—“; der Tooltip schreibt sie aus.
+- Dateigrößen ab 1 GB werden in GB bzw. TB angezeigt statt in MB.
+- Tests: Unter Windows werden Tests, die symbolische Links anlegen, ohne Entwicklermodus übersprungen statt als Fehler gemeldet; die Prüfung der POSIX-Dateirechte läuft nur unter macOS/Linux.
+- Windows: **Ansehen** (Augensymbol) und **Vergleichen** einer lokalen Datei brachen mit „UriError: If a URI contains an authority component …“ ab. Lokale Laufwerks- und Netzwerkpfade (`C:\…`, `\\server\freigabe\…`) öffnen jetzt wieder schreibgeschützt im Editor.
+
 ## 0.1.127
 
 - Sentry-Verbindungsdialog: Unter dem Hinweis zum API-Token führt der Link **API-Token auf … erstellen** direkt zur Seite der eingetragenen Sentry-Installation, auf der ein persönlicher Token angelegt wird. Der Link folgt der Sentry-URL während der Eingabe, berücksichtigt ein URL-Präfix eigener Installationen und verweist bei regionalen Cloud-Adressen auf sentry.io. Die benötigten Token-Rechte stehen jetzt als Stichpunktliste untereinander.

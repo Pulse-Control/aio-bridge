@@ -43,6 +43,12 @@ The user interface and this manual are available in English and German. AIO Brid
 - Write remote changes directly to the server when saving
 - Compact file rows with icons and tooltips
 - Upload and download files and complete folders
+- Cut, copy and paste through a clipboard and drag and drop between the panes, also between the local computer and SFTP
+- Tools menu with function keys F2–F8, recycle bin, renaming several entries, recursive folder sync, file mask, history and favorites
+- Open ZIP archives like folders and copy entries out
+- Image viewer that pages through all images of a folder, including SVG
+- SQLite databases (`.db`, `.sqlite` …) in a tab of their own: tables, content with a filter, structure, your own SQL queries and CSV export, read-only
+- Folder sizes on demand (Shift+Alt+Enter); on Windows **This PC** with all drives and file attributes in the **Mode** column
 - Create folders locally and remotely; delete files and folders after confirmation
 - Synchronisation comparison as a preview without changes
 
@@ -152,13 +158,103 @@ If an SFTP password is missing or the sign-in is rejected, the password prompt a
 
 The folder picker via **…** opens the dialog in the local directory currently shown in the respective file pane.
 
-**/** in the path bar jumps to the root directory (locally on Windows to the current drive or share), **..** goes up one level. The local folders shown are watched for external changes and reloaded after the change events have been briefly batched. Selection, keyboard focus and scroll position are preserved where possible. If a selected entry disappears and the selection is otherwise empty, the nearest entry at the previous position is selected. When the folder changes or the file manager is closed, the associated watching ends.
+**/** in the path bar jumps to the root directory (locally on Windows to the current drive or share), the button with the up arrow (or **Backspace**) goes up one level. The local folders shown are watched for external changes and reloaded after the change events have been briefly batched. Selection, keyboard focus and scroll position are preserved where possible. If a selected entry disappears and the selection is otherwise empty, the nearest entry at the previous position is selected. When the folder changes or the file manager is closed, the associated watching ends.
 
 The file list uses compact rows with reduced vertical padding and action buttons 24 pixels high.
 
 On Windows, the root directory button shows the current drive letter with a colon for local drives, for example **C:** or **D:**. For UNC paths it shows **\\**, for SFTP and on macOS/Linux still **/**.
 
 The trash can next to the copy arrow deletes the current selection after one joint confirmation. This works locally and on SFTP servers, including folders with contents. Symbolic links are deleted without following their targets. With an empty selection, the button is disabled.
+
+### Cut, copy and paste
+
+As in a file explorer, files and folders can be transferred through a clipboard: **Cut** (scissors, **Ctrl/Cmd+X**), **Copy** (**Ctrl/Cmd+C**) and **Paste** (**Ctrl/Cmd+V**) in the tools menu of each pane or in the context menu; **Paste into this folder** in a folder's context menu places the entries directly there. The current selection is copied or cut; without a selection, the focused entry. Pasting goes into the folder currently open in the pane – in another tab, on the other side or in another connection, also between the local computer and SFTP and between two SFTP connections. The **Paste** tooltip names the number and origin of the entries.
+
+Cut entries appear faded until they are pasted. Pasting after cutting moves without a further question and then empties the clipboard; within the same drive or server the entries are renamed instead of copied. A copy stays on the clipboard and can be pasted several times. Pasting into the source folder itself creates “Name – Copy”, then “Name – Copy (2)” and so on. Entries with the same name in another target ask about overwriting or merging, just like copying to the other side. A folder cannot be pasted into itself or one of its subfolders. On Windows and macOS the clipboard is connected to the system's: local files copied or cut in AIO Bridge can be pasted in the Windows Explorer or the Finder, and files copied there are pasted into AIO Bridge with **Ctrl/Cmd+V** – also directly onto an SFTP server. Whatever was copied last counts. Files cut in the Explorer are moved; the Finder has no cut and always pastes a copy. Files on SFTP servers are not on the computer and can therefore only be pasted within AIO Bridge. On Linux the clipboard applies within AIO Bridge only.
+
+### Folder sizes
+
+**Shift+Alt+Enter** in a local or SFTP file list, or **Calculate folder sizes** in the tools menu, calculates the size of all folders in the current directory. For individual folders, the context menu offers **Calculate folder size**. The results appear one after another in the **Size** column and can then be sorted; the tooltip names the bytes and the number of files and subfolders. The fixed status line shows the progress. **Escape** or the menu entry **Stop calculating folder sizes** stops the calculation, as does changing the folder or tab. Symbolic links and Windows junctions are not followed. If a subfolder cannot be read, the size is preceded by **≥**: the value is then a minimum. The sizes stay visible while the folder is open and are not recalculated automatically after changes.
+
+### Windows: This PC and file attributes
+
+On Windows, **..** in the root of a drive leads to **This PC**. This view is also the first entry in the drive selection and opens when “This PC” or “Dieser PC” is entered in the path field. It lists all drives with their label (without a label of their own, the drive type, such as **Local disk**), total size and free share; the tooltip names free and total space and the file system. Drives that are not ready, such as an empty DVD drive, are marked. A drive opens by double-click, Enter or, through the context menu, in a new tab or on the other side. Files cannot be placed, pasted or deleted in **This PC**.
+
+In local Windows folders, the **Mode** column shows the file attributes: in fixed positions **r** (read-only), **a** (archive), **h** (hidden) and **s** (system), followed where present by **c** (compressed), **e** (encrypted), **l** (reparse point, such as a link or OneDrive placeholder), **o** (offline) and **t** (temporary). The tooltip spells the attributes out. The attributes appear shortly after the list; NTFS permissions are still not read.
+
+### Columns, sorting and the favorite star
+
+Column widths can be dragged at the right edge of a header, columns moved by drag and drop or **Alt+Left/Right**. Hovering over a header shows a grip on the left and a sort symbol on the right to indicate what is possible. Over the grip the mouse pointer changes to a grabbing hand; dragging there moves the column.
+
+A **double-click** anywhere in a file row opens the entry – only the action buttons at the end of the row are excluded. Tooltips appear after half a second; moving straight on to the next control shows its tooltip without a pause.
+
+Files that another program has opened and locked (such as `ntuser.dat` in the user profile) get a lock when opening them is attempted, just like entries without access rights; the tooltip names the reason and the message appears in the pane.
+
+**Viewing** binary files: images, audio and video open in the VS Code preview. Other binary files such as DLL or EXE files open a read-only **hex view** as an editor tab – offset, 16 bytes in hex and the printable characters per line; find, select and copy work as in any editor. The first 2 MiB are shown; for SFTP files only this beginning is read. Whether a file is text or binary is decided by its first 8 KB: text in UTF-16 (like many Windows ini files) or with a byte order mark opens as text. The properties – on Windows the Windows dialog with version and publisher – remain in the context menu.
+
+**Images** (PNG, JPEG, GIF, BMP, WebP, AVIF, ICO and SVG) open in an image viewer of their own. **Left/Right arrow**, **Page Up/Down** and **Space** go to the previous or next image of the same folder – in the order the list is currently sorted –, **Home** and **End** jump to the first or last one. **0** fits the image into the window, **1** shows it at its actual size; double-clicking the image switches between the two. The file list selects the image shown. SVG files are shown as images; **Edit** still opens their text. A file ending in `.db` that is not an SQLite database opens as a file as before.
+
+Symbolic links and Windows junctions (local and via SFTP) as well as Windows shortcuts (`.lnk`) appear with their name in the link colour and a small chain symbol; the tooltip names the link target or “Windows shortcut”. Links with a missing target additionally keep the narrow yellow edge.
+
+Clicking a header sorts. In file lists every further click switches between five states: ascending and descending with folders on top (filled arrow ▲/▼), ascending and descending with folders and files mixed (hollow arrow △/▽), and finally the original order again. Other tables switch between ascending, descending and original. The header's tooltip names the current state and what the next click does.
+
+The **star** in the path field of local and SFTP tabs makes the open folder a favorite with one click or removes it again; a filled star indicates a favorite.
+
+### Tools menu and function keys
+
+The **Tools** button (three lines) in the toolbar of every local or SFTP pane combines cut, copy and paste, folder sizes, renaming several entries, folder comparison, file mask, hidden files, back/forward and favorites. While a file mask is active or a size calculation is running, the button is highlighted.
+
+In the focused file list these keys also apply:
+
+| Key | Action |
+|---|---|
+| **F2** | Rename the selected entry directly in the row |
+| **F3** | View (opens folders and ZIP archives) |
+| **F4** | Edit |
+| **F5** | Copy the selection to the other side |
+| **F6** | Move the selection to the other side (with confirmation) |
+| **F7** | New folder |
+| **Ctrl/Cmd+M** | Rename several |
+| **F8** or **Delete** | Delete – local entries go to the recycle bin |
+| **Shift+Delete** | Delete permanently |
+| **Ctrl/Cmd+X/C/V** | Cut, copy, paste |
+| **Shift+Alt+Enter** | Calculate folder sizes |
+| **Alt+Left/Right** | Back/forward in the tab's history |
+| **Escape** | Stop a running copy, comparison or calculation |
+
+Deleting local entries moves them to the operating system's recycle bin; **Shift+Delete** (or Shift-clicking a row's delete button) deletes permanently. SFTP servers have no recycle bin; there, entries are deleted permanently after confirmation.
+
+### Drag and drop, progress and cancelling
+
+Entries can be dragged with the mouse onto the other pane or onto a folder row: dropping copies, holding **Shift** moves. Several selected entries are dragged together. This also works between the local computer and SFTP. Copying, moving, pasting and dropping show their progress in the pane's status line; **Escape** stops between two files, entries already transferred are kept.
+
+### File mask, hidden files, history and favorites
+
+**File mask …** in the tools menu shows only matching files, such as `*.log` or several patterns like `*.json;*.md`. Folders stay visible. Above the list, the active mask is shown with the number of visible entries and a button to remove it. The mask applies per tab until it is removed.
+
+**Show hidden files** shows or hides hidden entries: on Windows, files with the “hidden” or “system” attribute, elsewhere entries starting with a dot. The setting applies to all panes.
+
+**Back** and **Forward** (or **Alt+Left/Right**) switch between the folders recently visited in the tab. **Favorites** remembers the current folder; a favorite opens in the current tab if type and connection match, otherwise in a new tab. Favorites apply to all tabs and windows.
+
+### Renaming several entries
+
+**Rename several …** in the tools menu or **Ctrl/Cmd+M** opens a workspace directly in the pane for the selected entries (without a selection, the focused entry). The settings are at the top, below them the preview of all entries, which updates with every keystroke.
+
+- **Name** and **Extension** are separate masks. Placeholders: **[N]** name without extension, **[E]** extension without dot, **[N1-3]** characters 1 to 3, **[N5-]** from character 5, **[N-3]** the last three characters (the same for **[E]**), **[A]** previous full name, **[C]** counter, **[C:3]** counter with three digits, **[D]** modification date as YYYY-MM-DD, **[T]** modification time as hh-mm-ss, **[P]** name of the folder. **[[** and **]]** write square brackets. The **+** button next to each mask inserts placeholders at the cursor. If the extension mask is empty, the extension is dropped.
+- **Find** and **Replace with** work on the finished name. Several terms can be separated with **|**, replacements apply pairwise (`ä|ö` → `ae|oe`). Optional: **Match case**, **First occurrence only** and **Regular expression** with groups such as `$1`.
+- **Case** changes the name (lowercase, UPPERCASE, first letter capital, each word capitalised), **Extension as** the extension.
+- **Counter [C]** with **Start**, **Step** (also negative) and **Digits**. Counting follows the order of the preview; clicking a column header of the preview sorts it and counts in that order.
+- **Preset**: save the settings under a name, load or delete them again. **Reset** restores the initial values.
+
+The preview shows the previous and new name – the changed part is highlighted –, status, size and modification time. The tick in front of a name excludes an entry. Invalid names, names given twice and names another entry in the folder already has are marked red; the reason is in the tooltip. As long as such problems exist, **Rename** stays disabled. Entries may swap names, and case-only changes work on Windows as well. **Ctrl/Cmd+Enter** or Enter in an input field renames, **Escape** closes without changes. Before executing, AIO Bridge checks the plan again against the current folder content; if a step fails, all entries get their original names back. Afterwards, **Undo last rename** is available in the tools menu.
+
+### Comparing and syncing folders
+
+**Compare and sync folders …** compares the two open folders including subfolders by name, size and modification time (differences of up to two seconds count as equal). Then you can choose **Sync both sides**, **Copy to the right only**, **Copy to the left only** or **View differences**. Copying always goes towards the missing or older file; a folder that exists on one side only is copied with its content. Nothing is deleted. Files with the same time but a different size, and file/folder conflicts, are only listed. In **View differences**, a file that exists on both sides opens the VS Code comparison. Symbolic links are not followed; up to 50,000 entries per side are possible.
+
+### ZIP archives
+
+ZIP files in local folders open like a folder by double-click, **Enter** or **F3**. Subfolders, sizes and modification times are shown, and **..** leads back out. Files can be viewed and – also as whole folders – copied, dragged or pasted to the other side. Nothing can be changed inside the archive: editing, deleting, renaming, moving and new entries are blocked. Stored and compressed (deflate) entries including ZIP64 are supported; encrypted entries are not. Entries whose name would lead outside the archive are ignored.
 
 ### Input and choice lists in the tab
 
@@ -172,11 +268,21 @@ A right-click offers suitable native VS Code actions. With a multiple selection,
 
 - **Files:** View, edit and compare with the file of the same name in the other pane. The comparison opens two read-only views in the VS Code diff editor.
 - **Folders:** Open, open in a new tab, open in a new pinned tab or open in the other pane. In the other pane, a new tab is created with the same local folder or the same SFTP connection.
-- **Single entries:** Rename, duplicate under a new name, copy the name or the full path, properties and delete. Local entries can be revealed in Finder or Explorer.
+- **Clipboard:** Cut and copy for one or several entries, **Paste here** into the open folder once the clipboard holds entries. For folders also **Calculate folder size**.
+- **Single entries:** Rename, duplicate under a new name, copy the name or the full path, properties and delete. Local entries can be revealed in Finder or Explorer. **Reveal in VS Code Explorer** is only enabled when the entry lies in an open workspace folder.
+- **Rename** happens directly in the row (also with **F2**): the name becomes an input field with the part before the extension selected. **Enter** or clicking elsewhere applies, **Escape** cancels. Invalid names or names already taken are explained right below the field, which then stays open.
 - **Move:** After confirmation, each entry is copied completely and only then deleted at the source. If copying fails, the source is kept. This also applies to folders and to transfers between the local machine and SFTP as well as between two SFTP connections.
-- **Properties:** Path, size in bytes, modification date, permissions and owner/group IDs; for folders additionally the number of files, subfolders and symbolic links. Symbolic links are not followed during the calculation.
+- **Properties:** On Windows, local files, folders and drives open the Windows properties dialog. For SFTP and on other systems, AIO Bridge itself shows the path, size in bytes, modification date, permissions and owner/group IDs; for folders additionally the number of files, subfolders and symbolic links. Symbolic links are not followed during the calculation.
 
 Name conflicts when renaming and duplicating do not overwrite existing entries. If the directory or the tab is changed while a name is being entered, the action is discarded.
+
+## SQLite
+
+SQLite databases can be read in a tab of their own. A local database file opens straight from the file list with a double-click, **Enter** or **F3** – it is recognised by its content, not by its extension. For databases you use often, `AIO Bridge: Add connection` with the connection type **SQLite database** saves an entry with name, group and file path; the folder button next to the field picks the file. The database then appears in the connection picker under **SQLite databases**.
+
+The start page lists tables and views with their numbers of rows and columns. Clicking a name shows the **Content** in pages of 100 rows; ◀ and ▶ page through, the search field filters across all columns (Enter applies, Escape clears). `NULL` and binary values (BLOB with its size) are marked, very long texts are shown shortened. **Structure** shows the columns with type, required flag, default value and primary key, the indexes and the `CREATE` statement. **SQL query** opens an editor for your own queries (**Ctrl+Enter** or **Run**); at most 1,000 rows are shown. **Export CSV …** saves the whole table – with a filter set, only the matching rows – or the complete query result as a CSV file (semicolon-separated, UTF-8).
+
+The file is opened read-only and only briefly for each request; queries that would change something are refused by SQLite with a message. The file must be on the computer where the VS Code extension host runs. A VS Code version whose Node.js includes the `node:sqlite` module is required; otherwise the tab says so. Tables are not files: copying and moving do not apply, use the CSV export instead.
 
 ## Sentry
 

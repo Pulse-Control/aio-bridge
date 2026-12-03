@@ -21,7 +21,11 @@ AIO Bridge is a dual-pane explorer for Visual Studio Code. Each pane has its own
 **Local files and SFTP**
 
 - View files read-only or edit them in the VS Code editor. Remote changes are written back on save.
-- Copy and move files and whole folders between local folders and SFTP servers, or between two servers.
+- Copy and move files and whole folders between local folders and SFTP servers, or between two servers, also with cut, copy and paste (Ctrl+X/C/V).
+- Calculate folder sizes on demand (Shift+Alt+Enter). On Windows: **This PC** with all drives, and file attributes in the **Mode** column.
+- Tools menu with function keys (F2–F8), recycle bin, drag and drop, renaming several entries with masks and a live preview, recursive folder comparison and sync, file mask, hidden files, back/forward and favorites. ZIP archives open like read-only folders.
+- Viewer for binary files (hex view) and images, paging through the images of a folder, including SVG.
+- **SQLite** databases (`.db`, `.sqlite` …) in their own tab: tables and views, content with a filter, structure, your own SQL queries and CSV export, read-only.
 - Create, rename, duplicate and delete entries, show properties and permissions, compare two files in the diff editor.
 - Sign in with a password, the SSH agent or a private key (OpenSSH or PuTTY PPK).
 
@@ -147,7 +151,11 @@ AIO Bridge ist ein Zwei-Fenster-Explorer für Visual Studio Code. Jede Seite hat
 **Lokale Dateien und SFTP**
 
 - Dateien schreibgeschützt ansehen oder im VS-Code-Editor bearbeiten. Änderungen an entfernten Dateien werden beim Speichern zurückgeschrieben.
-- Dateien und ganze Ordner zwischen lokalen Ordnern und SFTP-Servern oder zwischen zwei Servern kopieren und verschieben.
+- Dateien und ganze Ordner zwischen lokalen Ordnern und SFTP-Servern oder zwischen zwei Servern kopieren und verschieben, auch über Ausschneiden, Kopieren und Einfügen (Strg+X/C/V).
+- Ordnergrößen auf Knopfdruck berechnen (Umschalt+Alt+Enter). Unter Windows: **Dieser PC** mit allen Laufwerken und Dateiattribute in der Spalte **Mode**.
+- Werkzeugmenü mit Funktionstasten (F2–F8), Papierkorb, Drag-and-drop, Mehrfach-Umbenennen mit Masken und Live-Vorschau, rekursivem Ordnervergleich und -abgleich, Dateimaske, versteckten Dateien, Zurück/Vor und Favoriten. ZIP-Archive öffnen sich wie schreibgeschützte Ordner.
+- Ansicht für Binärdateien (Hex) und Bilder mit Blättern durch die Bilder eines Ordners, auch SVG.
+- **SQLite**-Datenbanken (`.db`, `.sqlite` …) im eigenen Tab: Tabellen und Ansichten, Inhalte mit Filter, Struktur, eigene SQL-Abfragen und CSV-Export, nur lesend.
 - Einträge anlegen, umbenennen, duplizieren und löschen, Eigenschaften und Rechte anzeigen, zwei Dateien im Diffeditor vergleichen.
 - Anmeldung mit Passwort, SSH-Agent oder privatem Schlüssel (OpenSSH oder PuTTY-PPK).
 

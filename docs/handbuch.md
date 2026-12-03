@@ -43,6 +43,12 @@ Die Oberfläche und dieses Handbuch gibt es auf Deutsch und Englisch. AIO Bridge
 - Remote-Änderungen beim Speichern direkt auf den Server schreiben
 - Kompakte Dateizeilen mit Symbolen und Tooltips
 - Dateien und vollständige Ordner hoch- und herunterladen
+- Ausschneiden, Kopieren und Einfügen über eine Zwischenablage sowie Drag-and-drop zwischen den Fenstern, auch zwischen lokalem Rechner und SFTP
+- Werkzeugmenü mit Funktionstasten F2–F8, Papierkorb, Mehrfach-Umbenennen, rekursivem Ordnerabgleich, Dateimaske, Verlauf und Favoriten
+- ZIP-Archive wie Ordner öffnen und Einträge herauskopieren
+- Bildbetrachter mit Blättern durch alle Bilder eines Ordners, auch SVG
+- SQLite-Datenbanken (`.db`, `.sqlite` …) als eigener Tab: Tabellen, Inhalte mit Filter, Struktur, eigene SQL-Abfragen und CSV-Export, nur lesend
+- Ordnergrößen auf Knopfdruck (Umschalt+Alt+Enter); unter Windows **Dieser PC** mit allen Laufwerken und Dateiattribute in der Spalte **Mode**
 - Ordner lokal und remote erstellen; Dateien und Ordner nach Bestätigung löschen
 - Synchronisationsvergleich als Vorschau ohne Änderungen
 
@@ -152,13 +158,103 @@ Fehlt ein SFTP-Passwort oder wird die Anmeldung abgewiesen, erscheint die Passwo
 
 Die Ordnerauswahl über **…** öffnet den Dialog im aktuell angezeigten lokalen Verzeichnis des jeweiligen Dateifensters.
 
-**/** in der Pfadzeile springt zum Stammverzeichnis (lokal unter Windows zum aktuellen Laufwerk bzw. zur Freigabe), **..** eine Ebene nach oben. Die angezeigten lokalen Ordner werden auf externe Änderungen überwacht und nach kurzer Bündelung der Änderungsereignisse neu geladen. Auswahl, Tastaturfokus und Scrollposition bleiben möglichst erhalten. Verschwindet ein markierter Eintrag, wird bei ansonsten leerer Auswahl ein nächstliegender Eintrag an der bisherigen Position markiert. Beim Wechsel des Ordners oder Schließen des Dateimanagers endet die zugehörige Überwachung.
+**/** in der Pfadzeile springt zum Stammverzeichnis (lokal unter Windows zum aktuellen Laufwerk bzw. zur Freigabe), der Knopf mit dem Pfeil nach oben (oder die **Rücktaste**) eine Ebene nach oben. Die angezeigten lokalen Ordner werden auf externe Änderungen überwacht und nach kurzer Bündelung der Änderungsereignisse neu geladen. Auswahl, Tastaturfokus und Scrollposition bleiben möglichst erhalten. Verschwindet ein markierter Eintrag, wird bei ansonsten leerer Auswahl ein nächstliegender Eintrag an der bisherigen Position markiert. Beim Wechsel des Ordners oder Schließen des Dateimanagers endet die zugehörige Überwachung.
 
 Die Dateiliste verwendet kompakte Zeilen mit reduziertem vertikalem Innenabstand und 24 Pixel hohen Aktionsbuttons.
 
 Unter Windows zeigt der Stammverzeichnis-Button bei lokalen Laufwerken den aktuellen Laufwerksbuchstaben mit Doppelpunkt, etwa **C:** oder **D:**. Bei UNC-Pfaden zeigt er **\\**, bei SFTP und unter macOS/Linux weiterhin **/**.
 
 Der Papierkorb neben dem Kopierpfeil löscht die aktuelle Auswahl nach einer gemeinsamen Bestätigung. Das funktioniert lokal und auf SFTP-Servern, auch für Ordner mit Inhalt. Symbolische Links werden gelöscht, ohne ihre Ziele zu verfolgen. Bei leerer Auswahl ist der Button deaktiviert.
+
+### Kopieren, Ausschneiden und Einfügen
+
+Wie in einem Dateiexplorer lassen sich Dateien und Ordner über eine Zwischenablage übertragen: **Ausschneiden** (Schere, **Strg/Cmd+X**), **Kopieren** (**Strg/Cmd+C**) und **Einfügen** (**Strg/Cmd+V**) im Werkzeugmenü jedes Fensters oder im Kontextmenü; **In diesen Ordner einfügen** im Kontextmenü eines Ordners legt die Einträge direkt dort ab. Kopiert bzw. ausgeschnitten wird die aktuelle Auswahl, ohne Auswahl der fokussierte Eintrag. Eingefügt wird in den gerade geöffneten Ordner des Fensters – in einen anderen Tab, auf die andere Seite oder in eine andere Verbindung, auch zwischen lokalem Rechner und SFTP sowie zwischen zwei SFTP-Verbindungen. Der Tooltip von **Einfügen** nennt Anzahl und Herkunft der Einträge.
+
+Ausgeschnittene Einträge erscheinen blasser, bis sie eingefügt sind. Einfügen nach dem Ausschneiden verschiebt ohne weitere Rückfrage und leert danach die Zwischenablage; innerhalb desselben Laufwerks bzw. Servers wird dabei umbenannt statt kopiert. Eine Kopie bleibt in der Zwischenablage und lässt sich mehrfach einfügen. Wird in den Quellordner selbst eingefügt, entsteht „Name – Kopie“, danach „Name – Kopie (2)“ usw. Gleichnamige Einträge in einem anderen Ziel lösen dieselbe Rückfrage zum Überschreiben bzw. Zusammenführen aus wie das Kopieren auf die andere Seite. Ein Ordner lässt sich nicht in sich selbst oder einen seiner Unterordner einfügen. Unter Windows und macOS ist die Zwischenablage mit der des Systems verbunden: Lokale Dateien, die in AIO Bridge kopiert oder ausgeschnitten werden, lassen sich im Windows-Explorer bzw. im Finder einfügen, und Dateien, die dort kopiert wurden, fügt **Strg/Cmd+V** in AIO Bridge ein – auch direkt auf einen SFTP-Server. Es zählt, was zuletzt kopiert wurde. Im Explorer ausgeschnittene Dateien werden verschoben; der Finder kennt kein Ausschneiden und fügt immer eine Kopie ein. Dateien von SFTP-Servern liegen nicht auf dem Rechner und bleiben deshalb nur in AIO Bridge einfügbar. Unter Linux gilt die Zwischenablage nur innerhalb von AIO Bridge.
+
+### Ordnergrößen
+
+**Umschalt+Alt+Enter** in einer lokalen oder SFTP-Dateiliste oder **Ordnergrößen berechnen** im Werkzeugmenü berechnet die Größe aller Ordner im aktuellen Verzeichnis. Für einzelne Ordner steht im Kontextmenü **Ordnergröße berechnen** bereit. Die Ergebnisse erscheinen nacheinander in der Spalte **Größe** und lassen sich danach sortieren; der Tooltip nennt Bytes sowie die Zahl der Dateien und Unterordner. Die feste Statuszeile zeigt den Fortschritt. **Escape** oder der Menüeintrag **Berechnung der Ordnergrößen abbrechen** bricht ab, ebenso ein Ordner- oder Tabwechsel. Symbolischen Links und Windows-Verknüpfungspunkten wird nicht gefolgt. Ist ein Unterordner nicht lesbar, steht vor der Größe **≥**: Der Wert ist dann ein Mindestwert. Die Größen bleiben sichtbar, solange der Ordner geöffnet ist, und werden nach Änderungen nicht automatisch neu berechnet.
+
+### Windows: Dieser PC und Dateiattribute
+
+Unter Windows führt **..** im Stammverzeichnis eines Laufwerks zu **Dieser PC**. Diese Ansicht steht auch als erster Eintrag in der Laufwerksauswahl und lässt sich durch Eingabe von „Dieser PC“ bzw. „This PC“ in der Pfadzeile öffnen. Sie listet alle Laufwerke mit Bezeichnung (ohne eigene Bezeichnung den Laufwerkstyp, etwa **Lokaler Datenträger**), Gesamtgröße und freiem Anteil; der Tooltip nennt freien und gesamten Speicher sowie das Dateisystem. Nicht bereite Laufwerke, etwa ein leeres DVD-Laufwerk, sind markiert. Ein Laufwerk öffnet sich per Doppelklick, Enter oder über das Kontextmenü auch in einem neuen Tab oder auf der anderen Seite. In **Dieser PC** lassen sich keine Dateien ablegen, einfügen oder löschen.
+
+In lokalen Windows-Ordnern zeigt die Spalte **Mode** die Dateiattribute: an fester Stelle **r** (schreibgeschützt), **a** (Archiv), **h** (versteckt) und **s** (System), bei Bedarf dahinter **c** (komprimiert), **e** (verschlüsselt), **l** (Analysepunkt, etwa Link oder OneDrive-Platzhalter), **o** (offline) und **t** (temporär). Der Tooltip schreibt die Attribute aus. Die Attribute erscheinen kurz nach der Liste; NTFS-Berechtigungen werden weiterhin nicht ausgelesen.
+
+### Spalten, Sortierung und Favoritenstern
+
+Spaltenbreiten lassen sich am rechten Rand einer Überschrift ziehen, Spalten per Drag-and-drop oder **Alt+Pfeil links/rechts** verschieben. Beim Überfahren einer Überschrift zeigen ein Greifstreifen links und ein Sortiersymbol rechts, was möglich ist. Am Greifstreifen wechselt der Mauszeiger zur greifenden Hand; dort gezogen, verschiebt sich die Spalte.
+
+Ein **Doppelklick** irgendwo in einer Dateizeile öffnet den Eintrag – nur die Aktionsknöpfe am Zeilenende sind davon ausgenommen. Tooltips erscheinen nach einer halben Sekunde; fährt man direkt weiter zum nächsten Bedienelement, folgt dessen Tooltip ohne Pause.
+
+Dateien, die ein anderes Programm geöffnet und gesperrt hat (etwa `ntuser.dat` im Benutzerprofil), erhalten beim Öffnungsversuch wie Einträge ohne Zugriffsrecht ein Schloss; der Tooltip nennt den Grund, die Meldung erscheint im Fenster.
+
+**Ansehen** von Binärdateien: Bilder, Audio und Video öffnen sich in der Vorschau von VS Code. Andere Binärdateien wie DLL- oder EXE-Dateien öffnen eine schreibgeschützte **Hex-Ansicht** als Editor-Tab – Versatz, 16 Bytes in Hex und die lesbaren Zeichen je Zeile; Suchen, Markieren und Kopieren funktionieren wie in jedem Editor. Gezeigt werden die ersten 2 MiB, auch bei SFTP-Dateien wird nur dieser Anfang gelesen. Ob eine Datei Text oder binär ist, entscheiden die ersten 8 KB: Textdateien in UTF-16 (wie viele Windows-INI-Dateien) oder mit Byte-Order-Mark öffnen als Text. Die Eigenschaften – unter Windows der Dialog von Windows mit Version und Hersteller – stehen weiterhin im Kontextmenü.
+
+**Bilder** (PNG, JPEG, GIF, BMP, WebP, AVIF, ICO und SVG) öffnen beim Ansehen einen eigenen Bildbetrachter. **Pfeil links/rechts**, **Bild auf/ab** und die **Leertaste** blättern zum vorherigen bzw. nächsten Bild desselben Ordners – in der Reihenfolge, in der die Liste gerade sortiert ist –, **Pos1** und **Ende** springen zum ersten bzw. letzten. **0** passt das Bild ins Fenster ein, **1** zeigt es in Originalgröße; ein Doppelklick auf das Bild wechselt zwischen beiden. Die Dateiliste markiert jeweils das gezeigte Bild. SVG-Dateien werden als Bild gezeigt; **Bearbeiten** öffnet weiterhin ihren Text. Eine Datei mit der Endung `.db`, die keine SQLite-Datenbank ist, öffnet wie bisher als Datei.
+
+Symbolische Links und Windows-Junctions (lokal und per SFTP) sowie Windows-Verknüpfungen (`.lnk`) erscheinen mit Namen in Link-Farbe und einem kleinen Kettensymbol; der Tooltip nennt das Linkziel bzw. „Windows-Verknüpfung“. Links mit fehlendem Ziel behalten zusätzlich den schmalen gelben Rand.
+
+Ein Klick auf eine Überschrift sortiert. In Dateilisten wechselt jeder weitere Klick zwischen fünf Zuständen: aufsteigend und absteigend mit Ordnern oben (gefüllter Pfeil ▲/▼), aufsteigend und absteigend mit Ordnern und Dateien gemischt (hohler Pfeil △/▽) und schließlich wieder die ursprüngliche Reihenfolge. Andere Tabellen wechseln zwischen aufsteigend, absteigend und ursprünglich. Der Tooltip der Überschrift nennt den aktuellen Zustand und was der nächste Klick bewirkt.
+
+Der **Stern** im Pfadfeld lokaler und SFTP-Tabs macht den geöffneten Ordner mit einem Klick zum Favoriten oder entfernt ihn wieder; ein gefüllter Stern zeigt einen Favoriten an.
+
+### Werkzeugmenü und Funktionstasten
+
+Der Button **Werkzeuge** (drei Striche) in der Symbolleiste jedes lokalen oder SFTP-Fensters bündelt Ausschneiden, Kopieren und Einfügen, Ordnergrößen, Mehrfach-Umbenennen, Ordnervergleich, Dateimaske, versteckte Dateien, Zurück/Vor und Favoriten. Ist eine Dateimaske aktiv oder läuft eine Größenberechnung, ist der Button farbig hervorgehoben.
+
+In der fokussierten Dateiliste gelten außerdem diese Tasten:
+
+| Taste | Wirkung |
+|---|---|
+| **F2** | Ausgewählten Eintrag direkt in der Zeile umbenennen |
+| **F3** | Ansehen (Ordner und ZIP-Archive öffnen) |
+| **F4** | Bearbeiten |
+| **F5** | Auswahl auf die andere Seite kopieren |
+| **F6** | Auswahl auf die andere Seite verschieben (mit Rückfrage) |
+| **F7** | Neuer Ordner |
+| **Strg/Cmd+M** | Mehrfach umbenennen |
+| **F8** oder **Entf** | Löschen – lokal in den Papierkorb |
+| **Umschalt+Entf** | Endgültig löschen |
+| **Strg/Cmd+X/C/V** | Ausschneiden, Kopieren, Einfügen |
+| **Umschalt+Alt+Enter** | Ordnergrößen berechnen |
+| **Alt+Pfeil links/rechts** | Zurück/Vor im Verlauf des Tabs |
+| **Escape** | Laufendes Kopieren, Vergleichen oder Berechnen abbrechen |
+
+Lokale Einträge landen beim Löschen im Papierkorb des Betriebssystems; **Umschalt+Entf** (oder Umschalt-Klick auf den Papierkorb einer Zeile) löscht endgültig. SFTP-Server haben keinen Papierkorb, dort wird nach Bestätigung endgültig gelöscht.
+
+### Drag-and-drop, Fortschritt und Abbruch
+
+Einträge lassen sich mit der Maus auf das andere Fenster oder auf eine Ordnerzeile ziehen: Loslassen kopiert, mit gedrückter **Umschalt**-Taste wird verschoben. Mehrere markierte Einträge werden gemeinsam gezogen. Auch das funktioniert zwischen lokalem Rechner und SFTP. Kopieren, Verschieben, Einfügen und Ablegen zeigen ihren Fortschritt in der Statuszeile des Fensters; **Escape** bricht zwischen zwei Dateien ab, bereits übertragene Einträge bleiben erhalten.
+
+### Dateimaske, versteckte Dateien, Verlauf und Favoriten
+
+**Dateimaske …** im Werkzeugmenü zeigt nur passende Dateien, etwa `*.log` oder mehrere Muster wie `*.json;*.md`. Ordner bleiben sichtbar. Über der Liste steht dann die aktive Maske mit der Zahl der sichtbaren Einträge und einem Knopf zum Entfernen. Die Maske gilt je Tab, bis sie entfernt wird.
+
+**Versteckte Dateien anzeigen** blendet versteckte Einträge ein oder aus: unter Windows Dateien mit dem Attribut „versteckt“ oder „System“, sonst Einträge, die mit einem Punkt beginnen. Die Einstellung gilt für alle Fenster.
+
+**Zurück** und **Vor** (oder **Alt+Pfeil links/rechts**) wechseln zwischen den zuletzt besuchten Ordnern des Tabs. Unter **Favoriten** lässt sich der aktuelle Ordner merken; ein Favorit öffnet sich im aktuellen Tab, wenn Typ und Verbindung passen, sonst in einem neuen Tab. Favoriten gelten für alle Tabs und Fenster.
+
+### Mehrfach umbenennen
+
+**Mehrfach umbenennen …** im Werkzeugmenü oder **Strg/Cmd+M** öffnet für die markierten Einträge (ohne Markierung den fokussierten Eintrag) einen Arbeitsbereich direkt im Fenster. Oben stehen die Einstellungen, darunter die Vorschau aller Einträge, die sich bei jeder Eingabe sofort aktualisiert.
+
+- **Name** und **Endung** sind getrennte Masken. Platzhalter: **[N]** Name ohne Endung, **[E]** Endung ohne Punkt, **[N1-3]** Zeichen 1 bis 3, **[N5-]** ab Zeichen 5, **[N-3]** die letzten drei Zeichen (für **[E]** genauso), **[A]** bisheriger vollständiger Name, **[C]** Zähler, **[C:3]** Zähler mit drei Stellen, **[D]** Änderungsdatum als JJJJ-MM-TT, **[T]** Änderungszeit als hh-mm-ss, **[P]** Name des Ordners. **[[** und **]]** schreiben eckige Klammern. Der Knopf **+** neben jeder Maske fügt Platzhalter an der Schreibmarke ein. Bleibt die Endungsmaske leer, entfällt die Endung.
+- **Suchen** und **Ersetzen durch** wirken auf den fertigen Namen. Mehrere Begriffe lassen sich mit **|** trennen, die Ersetzungen gelten paarweise (`ä|ö` → `ae|oe`). Optional: **Groß-/Kleinschreibung beachten**, **Nur erstes Vorkommen** und **Regulärer Ausdruck** mit Gruppen wie `$1`.
+- **Schreibweise** ändert den Namen (klein, GROSS, erster Buchstabe groß, jeder Wortanfang groß), **Endung als** die Endung.
+- **Zähler [C]** mit **Start**, **Schritt** (auch negativ) und **Stellen**. Die Zählung folgt der Reihenfolge der Vorschau; ein Klick auf eine Spaltenüberschrift der Vorschau sortiert sie neu und zählt in dieser Reihenfolge.
+- **Vorlage**: Einstellungen unter einem Namen speichern, wieder laden oder löschen. **Zurücksetzen** stellt die Ausgangswerte her.
+
+Die Vorschau zeigt bisherigen und neuen Namen – die geänderte Stelle ist markiert –, Status, Größe und Änderungszeit. Über das Häkchen vor einem Namen lässt sich ein Eintrag ausnehmen. Ungültige Namen, doppelt vergebene Namen und Namen, die ein anderer Eintrag im Ordner bereits trägt, sind rot markiert; die Begründung steht im Tooltip. Solange solche Probleme bestehen, bleibt **Umbenennen** gesperrt. Namen dürfen untereinander getauscht werden, auch reine Groß-/Kleinschreibungsänderungen unter Windows funktionieren. **Strg/Cmd+Enter** oder Enter in einem Eingabefeld benennt um, **Escape** schließt ohne Änderungen. Vor dem Ausführen prüft AIO Bridge den Plan noch einmal gegen den aktuellen Ordnerinhalt; scheitert ein Schritt, erhalten alle Einträge ihre ursprünglichen Namen zurück. Danach steht im Werkzeugmenü **Letzte Umbenennung rückgängig machen** bereit.
+
+### Ordner vergleichen und abgleichen
+
+**Ordner vergleichen und abgleichen …** vergleicht die beiden geöffneten Ordner samt Unterordnern nach Name, Größe und Änderungszeit (Abweichungen bis zwei Sekunden gelten als gleich). Danach stehen zur Wahl: **Beide Seiten abgleichen**, **Nur nach rechts kopieren**, **Nur nach links kopieren** oder **Unterschiede ansehen**. Kopiert wird jeweils in Richtung der fehlenden oder älteren Datei; ein Ordner, der nur auf einer Seite existiert, wird mitsamt Inhalt kopiert. Es wird nichts gelöscht. Dateien mit gleicher Zeit, aber anderer Größe sowie Datei/Ordner-Konflikte werden nur aufgelistet. In **Unterschiede ansehen** öffnet eine Datei, die auf beiden Seiten existiert, den VS-Code-Vergleich. Symbolischen Links wird nicht gefolgt; je Seite sind bis zu 50.000 Einträge möglich.
+
+### ZIP-Archive
+
+ZIP-Dateien in lokalen Ordnern öffnen sich per Doppelklick, **Enter** oder **F3** wie ein Ordner. Unterordner, Größen und Änderungszeiten werden angezeigt, **..** führt wieder hinaus. Dateien lassen sich ansehen und – auch als ganze Ordner – auf die andere Seite kopieren, ziehen oder über die Zwischenablage einfügen. Innerhalb des Archivs ist nichts änderbar: Bearbeiten, Löschen, Umbenennen, Verschieben und neue Einträge sind gesperrt. Unterstützt werden gespeicherte und komprimierte (Deflate) Einträge einschließlich ZIP64; verschlüsselte Einträge nicht. Einträge, deren Name aus dem Archiv hinausführen würde, werden ignoriert.
 
 ### Eingaben und Auswahllisten im Tab
 
@@ -172,11 +268,21 @@ Ein Rechtsklick bietet passende native VS-Code-Aktionen. Bei einer Mehrfachauswa
 
 - **Dateien:** Ansehen, Bearbeiten und Vergleich mit der gleichnamigen Datei auf der anderen Seite. Der Vergleich öffnet zwei schreibgeschützte Ansichten im VS-Code-Diffeditor.
 - **Ordner:** Öffnen, in einem neuen Tab, in einem neuen angepinnten Tab oder auf der anderen Seite öffnen. Auf der anderen Seite wird ein neuer Tab mit demselben lokalen Ordner bzw. derselben SFTP-Verbindung angelegt.
-- **Einzelne Einträge:** Umbenennen, Duplizieren unter einem neuen Namen, Namen oder vollständigen Pfad kopieren, Eigenschaften und Löschen. Lokale Einträge lassen sich im Finder bzw. Explorer anzeigen.
+- **Zwischenablage:** Ausschneiden und Kopieren für einen oder mehrere Einträge, **Hier einfügen** in den geöffneten Ordner, sobald die Zwischenablage gefüllt ist. Bei Ordnern zusätzlich **Ordnergröße berechnen**.
+- **Einzelne Einträge:** Umbenennen, Duplizieren unter einem neuen Namen, Namen oder vollständigen Pfad kopieren, Eigenschaften und Löschen. Lokale Einträge lassen sich im Finder bzw. Explorer anzeigen. **Im VS Code Explorer anzeigen** ist nur aktiv, wenn der Eintrag in einem geöffneten Workspace-Ordner liegt.
+- **Umbenennen** geschieht direkt in der Zeile (auch mit **F2**): Der Name wird zum Eingabefeld, der Teil vor der Endung ist markiert. **Enter** oder ein Klick daneben übernimmt, **Escape** bricht ab. Ungültige oder bereits vergebene Namen werden direkt unter dem Feld erklärt, das Feld bleibt dann offen.
 - **Verschieben:** Nach Bestätigung wird jeder Eintrag vollständig kopiert und erst anschließend an der Quelle gelöscht. Bei Kopierfehlern bleibt die Quelle erhalten. Das gilt auch für Ordner und Transfers zwischen lokalem Rechner und SFTP sowie zwischen zwei SFTP-Verbindungen.
-- **Eigenschaften:** Pfad, Größe in Bytes, Änderungsdatum, Berechtigungen und Besitzer-/Gruppen-IDs; bei Ordnern zusätzlich die Zahl der Dateien, Unterordner und symbolischen Links. Symbolischen Links wird bei der Berechnung nicht gefolgt.
+- **Eigenschaften:** Unter Windows öffnet sich für lokale Dateien, Ordner und Laufwerke der Eigenschaften-Dialog von Windows. Bei SFTP und auf anderen Systemen zeigt AIO Bridge selbst Pfad, Größe in Bytes, Änderungsdatum, Berechtigungen und Besitzer-/Gruppen-IDs; bei Ordnern zusätzlich die Zahl der Dateien, Unterordner und symbolischen Links. Symbolischen Links wird bei der Berechnung nicht gefolgt.
 
 Namenskonflikte beim Umbenennen und Duplizieren überschreiben vorhandene Einträge nicht. Wird während einer Namenseingabe das Verzeichnis oder der Tab gewechselt, wird die Aktion verworfen.
+
+## SQLite
+
+SQLite-Datenbanken lassen sich in einem eigenen Tab lesen. Eine lokale Datenbankdatei öffnet sich per Doppelklick, **Enter** oder **F3** direkt aus der Dateiliste – erkannt wird sie am Dateiinhalt, nicht an der Endung. Für häufig genutzte Datenbanken legt `AIO Bridge: Verbindung hinzufügen` mit der Verbindungsart **SQLite-Datenbank** einen Eintrag mit Name, Gruppe und Dateipfad an; der Ordnerknopf neben dem Feld wählt die Datei aus. Danach steht die Datenbank in der Verbindungsauswahl unter **SQLite-Datenbanken**.
+
+Die Startseite listet Tabellen und Ansichten mit Zeilen- und Spaltenzahl. Ein Klick auf den Namen zeigt den **Inhalt** in Seiten zu 100 Zeilen; ◀ und ▶ blättern, das Suchfeld filtert über alle Spalten (Enter übernimmt, Escape leert). `NULL` und binäre Werte (BLOB mit Größe) sind gekennzeichnet, sehr lange Texte werden gekürzt angezeigt. **Struktur** zeigt Spalten mit Typ, Pflichtfeld, Standardwert und Primärschlüssel, die Indizes und die `CREATE`-Anweisung. **SQL-Abfrage** öffnet ein Eingabefeld für eigene Abfragen (**Strg+Enter** oder **Ausführen**); angezeigt werden höchstens 1.000 Zeilen. **CSV exportieren …** speichert die ganze Tabelle – mit gesetztem Filter nur die passenden Zeilen – oder das vollständige Abfrageergebnis als CSV-Datei (Semikolon getrennt, UTF-8).
+
+Die Datei wird nur lesend und für jede Abfrage kurz geöffnet; Abfragen, die etwas ändern würden, lehnt SQLite mit einer Meldung ab. Die Datei muss auf dem Rechner liegen, auf dem der VS-Code-Erweiterungshost läuft. Benötigt wird eine VS-Code-Version, deren Node.js das Modul `node:sqlite` enthält; sonst erklärt der Tab das. Tabellen sind keine Dateien: Kopieren und Verschieben gehen nicht, dafür gibt es den CSV-Export.
 
 ## Sentry
 
