@@ -25,6 +25,7 @@ AIO Bridge is a dual-pane explorer for Visual Studio Code. Each pane has its own
 - Calculate folder sizes on demand (Shift+Alt+Enter). On Windows: **This PC** with all drives, and file attributes in the **Mode** column.
 - Function key bar F1–F10 as in classic twin-panel commanders (with Shift and Alt layers), and a footer per pane with the number and size of files, folders, the selection and the free space of the drive.
 - Commander keys: mark with Insert, Space and Num +/−/*, pack to ZIP (Alt+F5) and unpack (Alt+F9) to the other side, find files by name and content (Alt+F7), quick view of text, images and binaries in the other pane (Ctrl+Q), swap sides (Ctrl+U), same folder in the other pane (Alt+=), favorites (Ctrl+D).
+- Version display in the toolbar with a one-click update as soon as the Marketplace has a newer version.
 - Tools menu with recycle bin, drag and drop, renaming several entries with masks and a live preview, recursive folder comparison and sync, file mask, hidden files, back/forward and favorites.
 - Archives open like read-only folders: ZIP, RAR, 7z, TAR, TAR.GZ and more – locally, on SFTP servers and nested inside other archives.
 - Viewer for binary files (hex view) and images, paging through the images of a folder, including SVG.
@@ -158,6 +159,7 @@ AIO Bridge ist ein Zwei-Fenster-Explorer für Visual Studio Code. Jede Seite hat
 - Ordnergrößen auf Knopfdruck berechnen (Umschalt+Alt+Enter). Unter Windows: **Dieser PC** mit allen Laufwerken und Dateiattribute in der Spalte **Mode**.
 - Funktionstastenleiste F1–F10 wie in klassischen Zwei-Fenster-Dateimanagern (mit Umschalt- und Alt-Belegung) und je Fenster eine Fußzeile mit Anzahl und Größe von Dateien, Ordnern, Auswahl und dem freien Speicher des Laufwerks.
 - Commander-Tasten: Markieren mit Einfg, Leertaste und Num +/−/*, Packen als ZIP (Alt+F5) und Entpacken (Alt+F9) auf die andere Seite, Dateisuche nach Name und Inhalt (Alt+F7), Schnellansicht von Text, Bildern und Binärdateien im anderen Fenster (Strg+Q), Seiten tauschen (Strg+U), gleicher Ordner im anderen Fenster (Alt+=), Favoriten (Strg+D).
+- Versionsanzeige in der Symbolleiste mit Update per Klick, sobald im Marketplace eine neuere Version steht.
 - Werkzeugmenü mit Papierkorb, Drag-and-drop, Mehrfach-Umbenennen mit Masken und Live-Vorschau, rekursivem Ordnervergleich und -abgleich, Dateimaske, versteckten Dateien, Zurück/Vor und Favoriten.
 - Archive öffnen sich wie schreibgeschützte Ordner: ZIP, RAR, 7z, TAR, TAR.GZ und weitere – lokal, auf SFTP-Servern und verschachtelt in anderen Archiven.
 - Ansicht für Binärdateien (Hex) und Bilder mit Blättern durch die Bilder eines Ordners, auch SVG.

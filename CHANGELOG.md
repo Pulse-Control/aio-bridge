@@ -2,6 +2,11 @@
 
 Release notes are maintained in German. / Die Versionshinweise werden auf Deutsch gepflegt.
 
+## 0.1.132
+
+- **Version und Update** oben rechts im AIO-Bridge-Tab: Ein Klick auf die Version sucht im Marketplace nach einer neueren Version. Gibt es eine, erscheinen **Update auf …** (installiert sie über die Erweiterungsverwaltung von VS Code, danach **Neu laden**) und **Neuigkeiten**. Automatische Prüfung beim Start und höchstens einmal am Tag, nur mit der Erweiterungs-ID; abschaltbar über `aioBridge.updateCheck`, folgt auch `extensions.autoCheckUpdates`.
+- **F1** (Handbuch) und **F10** (Einstellungen) funktionierten in KeePass-, Vault-, Kubernetes-, Sentry-, CloudWatch-, Entra- und SQLite-Tabs nicht; dort erreichten F1 bis F10 außerdem weiter VS Code (F5 startete das Debugging). Jetzt wirken F1 und F10 in allen Tabarten, auch während eine Verbindung aufgebaut wird, und keine Funktionstaste geht mehr an VS Code. Die Funktionstastenleiste steht in allen Tabarten.
+
 ## 0.1.131
 
 - **Markieren** wie in klassischen Zwei-Fenster-Dateimanagern: **Einfg** markiert und springt weiter, die **Leertaste** markiert und berechnet bei Ordnern gleich die Größe, **Num +**/**Num −** markieren bzw. demarkieren nach Muster (Abfrage im Fenster, `src/` für Ordner), **Num \*** kehrt die Markierung der Dateien um. Auch im Werkzeugmenü.
