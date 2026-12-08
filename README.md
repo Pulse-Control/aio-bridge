@@ -2,7 +2,7 @@
 
 **English** · [Deutsch](#deutsch)
 
-AIO Bridge is a dual-pane explorer for Visual Studio Code. Each pane has its own tabs and can show local folders, SFTP servers, HashiCorp Vault, Kubernetes, AWS CloudWatch, Sentry, KeePass databases or Microsoft Entra ID. You browse, compare and copy between both sides without leaving the editor.
+AIO Bridge is a dual-pane explorer for Visual Studio Code. Each pane has its own tabs and can show local folders, SFTP servers, HashiCorp Vault, Kubernetes, AWS CloudWatch, Sentry, KeePass databases or Microsoft Entra ID. You browse, compare and copy between both sides without leaving the editor – with the keyboard workflow of a classic twin-panel commander: function key bar, marking, packing and unpacking, file search and quick view.
 
 > The user interface and the built-in manual are available in English and German. AIO Bridge follows the display language of VS Code; the setting `aioBridge.language` selects a language explicitly.
 
@@ -23,9 +23,10 @@ AIO Bridge is a dual-pane explorer for Visual Studio Code. Each pane has its own
 - View files read-only or edit them in the VS Code editor. Remote changes are written back on save.
 - Copy and move files and whole folders between local folders and SFTP servers, or between two servers, also with cut, copy and paste (Ctrl+X/C/V).
 - Calculate folder sizes on demand (Shift+Alt+Enter). On Windows: **This PC** with all drives, and file attributes in the **Mode** column.
-- Function key bar F1–F10 as in classic twin-panel commanders, and a footer per pane with the number and size of files, folders and the selection.
+- Function key bar F1–F10 as in classic twin-panel commanders (with Shift and Alt layers), and a footer per pane with the number and size of files, folders, the selection and the free space of the drive.
+- Commander keys: mark with Insert, Space and Num +/−/*, pack to ZIP (Alt+F5) and unpack (Alt+F9) to the other side, find files by name and content (Alt+F7), quick view of text, images and binaries in the other pane (Ctrl+Q), swap sides (Ctrl+U), same folder in the other pane (Alt+=), favorites (Ctrl+D).
 - Tools menu with recycle bin, drag and drop, renaming several entries with masks and a live preview, recursive folder comparison and sync, file mask, hidden files, back/forward and favorites.
-- Archives open like read-only folders: ZIP, RAR, 7z, TAR, TAR.GZ and more.
+- Archives open like read-only folders: ZIP, RAR, 7z, TAR, TAR.GZ and more – locally, on SFTP servers and nested inside other archives.
 - Viewer for binary files (hex view) and images, paging through the images of a folder, including SVG.
 - **SQLite** databases (`.db`, `.sqlite` …) in their own tab: tables and views, content with a filter, structure, your own SQL queries and CSV export, read-only.
 - Create, rename, duplicate and delete entries, show properties and permissions, compare two files in the diff editor.
@@ -134,7 +135,7 @@ E-mail: pulsecontrol.support@gmail.com
 
 ## Deutsch
 
-AIO Bridge ist ein Zwei-Fenster-Explorer für Visual Studio Code. Jede Seite hat eigene Tabs und zeigt lokale Ordner, SFTP-Server, HashiCorp Vault, Kubernetes, AWS CloudWatch, Sentry, KeePass-Datenbanken oder Microsoft Entra ID. Durchsuchen, Vergleichen und Kopieren zwischen beiden Seiten gelingt, ohne den Editor zu verlassen.
+AIO Bridge ist ein Zwei-Fenster-Explorer für Visual Studio Code. Jede Seite hat eigene Tabs und zeigt lokale Ordner, SFTP-Server, HashiCorp Vault, Kubernetes, AWS CloudWatch, Sentry, KeePass-Datenbanken oder Microsoft Entra ID. Durchsuchen, Vergleichen und Kopieren zwischen beiden Seiten gelingt, ohne den Editor zu verlassen – mit der Tastaturbedienung klassischer Zwei-Fenster-Dateimanager: Funktionstastenleiste, Markieren, Packen und Entpacken, Dateisuche und Schnellansicht.
 
 ![AIO Bridge mit lokalem Projektordner links und SFTP-Server rechts](https://raw.githubusercontent.com/Pulse-Control/aio-bridge/main/docs/screenshots/files-sftp.png)
 
@@ -155,9 +156,10 @@ AIO Bridge ist ein Zwei-Fenster-Explorer für Visual Studio Code. Jede Seite hat
 - Dateien schreibgeschützt ansehen oder im VS-Code-Editor bearbeiten. Änderungen an entfernten Dateien werden beim Speichern zurückgeschrieben.
 - Dateien und ganze Ordner zwischen lokalen Ordnern und SFTP-Servern oder zwischen zwei Servern kopieren und verschieben, auch über Ausschneiden, Kopieren und Einfügen (Strg+X/C/V).
 - Ordnergrößen auf Knopfdruck berechnen (Umschalt+Alt+Enter). Unter Windows: **Dieser PC** mit allen Laufwerken und Dateiattribute in der Spalte **Mode**.
-- Funktionstastenleiste F1–F10 wie in klassischen Zwei-Fenster-Dateimanagern und je Fenster eine Fußzeile mit Anzahl und Größe von Dateien, Ordnern und Auswahl.
+- Funktionstastenleiste F1–F10 wie in klassischen Zwei-Fenster-Dateimanagern (mit Umschalt- und Alt-Belegung) und je Fenster eine Fußzeile mit Anzahl und Größe von Dateien, Ordnern, Auswahl und dem freien Speicher des Laufwerks.
+- Commander-Tasten: Markieren mit Einfg, Leertaste und Num +/−/*, Packen als ZIP (Alt+F5) und Entpacken (Alt+F9) auf die andere Seite, Dateisuche nach Name und Inhalt (Alt+F7), Schnellansicht von Text, Bildern und Binärdateien im anderen Fenster (Strg+Q), Seiten tauschen (Strg+U), gleicher Ordner im anderen Fenster (Alt+=), Favoriten (Strg+D).
 - Werkzeugmenü mit Papierkorb, Drag-and-drop, Mehrfach-Umbenennen mit Masken und Live-Vorschau, rekursivem Ordnervergleich und -abgleich, Dateimaske, versteckten Dateien, Zurück/Vor und Favoriten.
-- Archive öffnen sich wie schreibgeschützte Ordner: ZIP, RAR, 7z, TAR, TAR.GZ und weitere.
+- Archive öffnen sich wie schreibgeschützte Ordner: ZIP, RAR, 7z, TAR, TAR.GZ und weitere – lokal, auf SFTP-Servern und verschachtelt in anderen Archiven.
 - Ansicht für Binärdateien (Hex) und Bilder mit Blättern durch die Bilder eines Ordners, auch SVG.
 - **SQLite**-Datenbanken (`.db`, `.sqlite` …) im eigenen Tab: Tabellen und Ansichten, Inhalte mit Filter, Struktur, eigene SQL-Abfragen und CSV-Export, nur lesend.
 - Einträge anlegen, umbenennen, duplizieren und löschen, Eigenschaften und Rechte anzeigen, zwei Dateien im Diffeditor vergleichen.

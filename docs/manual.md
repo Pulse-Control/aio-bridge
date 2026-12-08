@@ -44,9 +44,10 @@ The user interface and this manual are available in English and German. AIO Brid
 - Compact file rows with icons and tooltips
 - Upload and download files and complete folders
 - Cut, copy and paste through a clipboard and drag and drop between the panes, also between the local computer and SFTP
-- Function key bar F1–F10 and a footer with count and size of files, folders and the selection in each pane
+- Function key bar F1–F10 with Shift and Alt layers; footer with count and size of files, folders, the selection and free space in each pane
+- Marking with Insert, Space and Num +/−/\*, packing (Alt+F5) and unpacking (Alt+F9), finding files by name and content (Alt+F7), quick view (Ctrl+Q), swapping sides (Ctrl+U) and the same folder in the other pane (Alt+=)
 - Tools menu with recycle bin, renaming several entries, recursive folder sync, file mask, history and favorites
-- Open archives (ZIP, RAR, 7z, TAR, TAR.GZ and more) like folders and copy entries out
+- Open archives (ZIP, RAR, 7z, TAR, TAR.GZ and more) like folders and copy entries out – locally, on SFTP servers and nested
 - Image viewer that pages through all images of a folder, including SVG
 - SQLite databases (`.db`, `.sqlite` …) in a tab of their own: tables, content with a filter, structure, your own SQL queries and CSV export, read-only
 - Folder sizes on demand (Shift+Alt+Enter); on Windows **This PC** with all drives and file attributes in the **Mode** column
@@ -205,9 +206,9 @@ The **star** in the path field of local and SFTP tabs makes the open folder a fa
 
 The **Tools** button (three lines) in the toolbar of every local or SFTP pane combines cut, copy and paste, folder sizes, renaming several entries, folder comparison, file mask, hidden files, back/forward and favorites. While a file mask is active or a size calculation is running, the button is highlighted.
 
-Below both panes is the **function key bar** with F1 to F10. A click acts like the key on the active pane; keys that do nothing there at the moment (such as **F2** with several marked entries or inside an archive) are greyed out. While **Shift** is held, the bar shows the second meaning of F4 (**New file**) and F8 (delete **Permanently**). In narrow windows it shows only the key names, and the tooltip names the action. **Show function key bar** in the tools menu hides it; the keys also work without the bar. In local and SFTP panes, F1 to F10 do not reach VS Code (so F5 does not start debugging and F1 does not open the Command Palette there); in the other tab types they keep their usual meaning.
+Below both panes is the **function key bar** with F1 to F10. A click acts like the key on the active pane; keys that do nothing there at the moment (such as **F2** with several marked entries or inside an archive) are greyed out. While **Shift** is held, the bar shows the second meaning of F4 (**New file**) and F8 (delete **Permanently**); while **Alt** is held, the Alt layer: **Alt+F1**/**Alt+F2** connection on the left/right, **Alt+F5** pack, **Alt+F7** search, **Alt+F9** unpack. In narrow windows it shows only the key names, and the tooltip names the action. **Show function key bar** in the tools menu hides it; the keys also work without the bar. In local and SFTP panes, F1 to F10 and the shortcuts of this section do not reach VS Code (so F5 does not start debugging and F1 does not open the Command Palette there); in the other tab types they keep their usual meaning.
 
-The **footer** of every local and SFTP pane counts files and folders and adds up their size. When entries are marked, the marked part is shown highlighted in front, for example **2** / 13 files, **0** / 9 folders, **46.1 KB** / 140.1 KB. Folder sizes count once they have been calculated through the tools menu. On the right, the footer names hidden entries (file mask, hidden files) and read-only archives; in **This PC** it shows the number of drives.
+The **footer** of every local and SFTP pane counts files and folders and adds up their size. When entries are marked, the marked part is shown highlighted in front, for example **2** / 13 files, **0** / 9 folders, **46.1 KB** / 140.1 KB. Folder sizes count once they have been calculated. On the right are the **free space** of the drive (always for local folders, on SFTP servers with the OpenSSH `statvfs` extension; highlighted below 5 %), hidden entries (file mask, hidden files) and read-only archives; in **This PC** it shows the number of drives. Sizes use the number format of the interface language everywhere (English 46.1 KB, German 46,1 KB).
 
 In the focused file list these keys apply:
 
@@ -231,6 +232,38 @@ In the focused file list these keys apply:
 | **Alt+Left/Right** | Back/forward in the tab's history |
 | **Escape** | Stop a running copy, comparison or calculation |
 | **Tab** | Move to the list of the other pane |
+| **Insert** | Mark or unmark the entry and move to the next row |
+| **Space** | Mark or unmark the entry; for folders the size is calculated |
+| **Num +** / **Num −** | Mark or unmark by pattern |
+| **Num \*** | Invert the marking of the files |
+| **Alt+F1** / **Alt+F2** | Choose the connection or drive on the left or right |
+| **Alt+F5** | Pack the selection as ZIP to the other side |
+| **Alt+F7** | Find files |
+| **Alt+F9** | Unpack the selected archives to the other side |
+| **Ctrl+U** | Swap sides |
+| **Alt+=** | Open the same folder in the other pane |
+| **Ctrl/Cmd+D** | Favorites |
+| **Ctrl+Q** | Quick view on/off |
+
+### Marking
+
+**Insert** marks the entry under the cursor row (or unmarks it) and moves one row on – a quick way to select many entries one after another. **Space** marks as well but stays in the row and calculates the size of a folder right away; the result appears in the **Size** column and counts in the footer. **Num +** asks in the pane for a pattern such as `*.log` or `*.json;*.md` and marks all matching files, **Num −** unmarks matching files. `*.*` stands for all files; a pattern ending in `/` (such as `src/` or `*/`) applies to folders. **Num \*** inverts the marking of the files; folders stay as they are. All three commands are also in the tools menu.
+
+### Packing and unpacking
+
+**Alt+F5** (or **Pack …** in the tools menu) packs the marked entries including subfolders as a ZIP archive into the folder of the other side; the name is asked in the pane (suggested: name of the entry or folder with `.zip`). This works locally and on SFTP servers in both directions. Symbolic links are not followed, files over 2 GB cannot be packed, and an existing archive is never overwritten. **Alt+F9** (or **Unpack**) unpacks each marked archive into a new folder named after the archive on the other side, for example `release.tar.gz` into `release`; if the folder exists, `release (2)` is created. Progress and cancelling (**Escape**) use the status line.
+
+### Finding files
+
+**Alt+F7** (or **Find files …** in the tools menu) searches the open local or SFTP folder and all subfolders. The form has a **Name (pattern)** – several patterns separated by semicolons, `*` for any characters – and optionally a **containing text**; then only files up to 10 MB are checked, and case is ignored. The status line counts searched folders and matches, **Escape** stops. The matches appear as a filterable list in the pane (at most 2,000); choosing one opens its folder and marks it. Symbolic links are not followed, unreadable folders are skipped, and archives are not searched.
+
+### Quick view
+
+**Ctrl+Q** (or **Quick view** in the tools menu) shows, on the other side, the entry under the cursor row as you move: text files (the first 256 KB), images up to 8 MB, binary files as a hex view and the number of entries for folders – also inside archives and on SFTP servers. Another **Ctrl+Q** or the **×** closes it; the list of the other side stays unchanged. On macOS it is the Control key, because Cmd+Q quits VS Code.
+
+### Swapping sides, same folder and favorites
+
+**Ctrl+U** swaps the shown tabs of both sides. **Alt+=** opens the active side's folder on the other side as well – in the tab there if kind and connection match and it is not pinned, otherwise in a new tab. **Alt+F1** and **Alt+F2** open the connection and drive picker on the left or right, **Ctrl/Cmd+D** the favorites menu.
 
 ### Switching between the panes
 
@@ -272,9 +305,11 @@ The preview shows the previous and new name – the changed part is highlighted 
 
 ### Archives (ZIP, RAR, 7z, TAR …)
 
-Archives in local folders open like a folder by double-click, **Enter** or **F3**: ZIP and formats built on it (JAR, WAR, EAR, VSIX, NuGet, wheel), RAR, 7z, TAR, TAR.GZ/TGZ, TAR.BZ2, TAR.XZ, TAR.ZST and CAB. Subfolders, sizes and modification times are shown, and **..** leads back out. Files can be viewed and – also as whole folders – copied, dragged or pasted to the other side. Nothing can be changed inside the archive: editing, deleting, renaming, moving and new entries are blocked. AIO Bridge reads ZIP itself: stored and compressed (deflate) entries including ZIP64; encrypted entries are not supported. Entries whose name would lead outside the archive are ignored.
+Archives open like a folder by double-click, **Enter** or **F3** – in local folders, on SFTP servers and also when they are themselves inside an archive (for example `release.zip` → `backup.tar.gz`): ZIP and formats built on it (JAR, WAR, EAR, VSIX, NuGet, wheel), RAR, 7z, TAR, TAR.GZ/TGZ, TAR.BZ2, TAR.XZ, TAR.ZST and CAB. Subfolders, sizes and modification times are shown, and **..** leads back out. Files can be viewed and – also as whole folders – copied, dragged or pasted to the other side. Nothing can be changed inside the archive: editing, deleting, renaming, moving and new entries are blocked. AIO Bridge reads ZIP itself: stored and compressed (deflate) entries including ZIP64; encrypted entries are not supported. Entries whose name would lead outside the archive are ignored.
 
 The other formats are unpacked completely by **bsdtar** (libarchive) into a private temporary folder when first opened; meanwhile the status line shows **Unpacking archive “…” …**. After that, browsing, viewing and copying are immediate until the archive file changes. bsdtar is part of Windows 10 and 11 and of macOS (older Windows 10 builds may not read newer RAR archives); on Linux it comes with the `libarchive-tools` package, and without bsdtar only TAR formats can be opened there. The unpacked files are deleted when VS Code closes, leftovers after a crash the next time an archive is opened. Encrypted archives are not supported; symbolic links in the archive appear as entries but are not opened. Very large archives take corresponding time and space on the system drive the first time they are opened.
+
+Archives on SFTP servers are downloaded once when first opened (status line **Downloading archive “…” from the server …**) and then read from the local copy until their size or modification time on the server changes; these copies are removed after a day the next time an archive is opened. An archive inside an archive is written to the private folder once when opened (up to four levels deep). Packing and unpacking are described in **Packing and unpacking**.
 
 ### Input and choice lists in the tab
 

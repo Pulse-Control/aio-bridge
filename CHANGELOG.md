@@ -2,6 +2,17 @@
 
 Release notes are maintained in German. / Die Versionshinweise werden auf Deutsch gepflegt.
 
+## 0.1.131
+
+- **Markieren** wie in klassischen Zwei-Fenster-Dateimanagern: **Einfg** markiert und springt weiter, die **Leertaste** markiert und berechnet bei Ordnern gleich die Größe, **Num +**/**Num −** markieren bzw. demarkieren nach Muster (Abfrage im Fenster, `src/` für Ordner), **Num \*** kehrt die Markierung der Dateien um. Auch im Werkzeugmenü.
+- **Packen und Entpacken**: **Alt+F5** packt die Auswahl als ZIP-Archiv auf die andere Seite (lokal und SFTP, Name wird im Fenster abgefragt), **Alt+F9** entpackt markierte Archive in je einen neuen Ordner auf der anderen Seite.
+- **Dateisuche** (**Alt+F7**): rekursiv nach Namensmuster und optional enthaltenem Text, lokal und auf SFTP-Servern, mit Fortschritt und Abbruch; die Treffer erscheinen als filterbare Liste, die Auswahl springt hin.
+- **Schnellansicht** (**Strg+Q**): Das andere Fenster zeigt laufend Text, Bild, Hex-Ansicht oder Ordnerinhalt des markierten Eintrags – auch in Archiven und auf SFTP.
+- **Navigation**: **Strg+U** tauscht die Seiten, **Alt+=** öffnet denselben Ordner im anderen Fenster, **Alt+F1**/**Alt+F2** öffnen die Verbindungsauswahl links/rechts, **Strg/Cmd+D** das Favoritenmenü. Die Funktionstastenleiste zeigt bei gedrückter **Alt**-Taste die Alt-Belegung.
+- **Freier Speicher** des Laufwerks in der Fußzeile (lokal und auf SFTP-Servern mit OpenSSH), unter 5 % hervorgehoben.
+- **Archive auf SFTP-Servern** öffnen sich wie Ordner (einmaliger Download, danach aus der lokalen Kopie); **Archive in Archiven** lassen sich ebenfalls öffnen.
+- Größenangaben stehen im Zahlenformat der Oberflächensprache (Deutsch „46,1 KB“ statt „46.1 KB“).
+
 ## 0.1.130
 
 - **Funktionstastenleiste** unter beiden Fenstern mit **F1** Hilfe (Handbuch), **F2** Umbenennen, **F3** Ansehen, **F4** Bearbeiten, **F5** Kopieren, **F6** Verschieben, **F7** Neuer Ordner, **F8** Löschen, **F9** Werkzeugmenü und **F10** Einstellungen. Ein Klick wirkt auf das aktive Fenster, gerade nicht anwendbare Tasten sind ausgegraut; mit gedrückter **Umschalt**-Taste zeigt sie **Neue Datei** (Umschalt+F4) und **Endgültig** löschen (Umschalt+F8). In schmalen Fenstern bleiben nur die Tastennamen. Ausblendbar über **Funktionstastenleiste anzeigen** im Werkzeugmenü.

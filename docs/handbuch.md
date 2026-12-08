@@ -44,9 +44,10 @@ Die Oberfläche und dieses Handbuch gibt es auf Deutsch und Englisch. AIO Bridge
 - Kompakte Dateizeilen mit Symbolen und Tooltips
 - Dateien und vollständige Ordner hoch- und herunterladen
 - Ausschneiden, Kopieren und Einfügen über eine Zwischenablage sowie Drag-and-drop zwischen den Fenstern, auch zwischen lokalem Rechner und SFTP
-- Funktionstastenleiste F1–F10 und Fußzeile mit Anzahl und Größe von Dateien, Ordnern und Auswahl je Fenster
+- Funktionstastenleiste F1–F10 mit Umschalt- und Alt-Belegung; Fußzeile mit Anzahl und Größe von Dateien, Ordnern, Auswahl und freiem Speicher je Fenster
+- Markieren mit Einfg, Leertaste und Num +/−/\*, Packen (Alt+F5) und Entpacken (Alt+F9), Dateisuche nach Name und Inhalt (Alt+F7), Schnellansicht (Strg+Q), Seiten tauschen (Strg+U) und gleicher Ordner im anderen Fenster (Alt+=)
 - Werkzeugmenü mit Papierkorb, Mehrfach-Umbenennen, rekursivem Ordnerabgleich, Dateimaske, Verlauf und Favoriten
-- Archive (ZIP, RAR, 7z, TAR, TAR.GZ und weitere) wie Ordner öffnen und Einträge herauskopieren
+- Archive (ZIP, RAR, 7z, TAR, TAR.GZ und weitere) wie Ordner öffnen und Einträge herauskopieren – lokal, auf SFTP-Servern und verschachtelt
 - Bildbetrachter mit Blättern durch alle Bilder eines Ordners, auch SVG
 - SQLite-Datenbanken (`.db`, `.sqlite` …) als eigener Tab: Tabellen, Inhalte mit Filter, Struktur, eigene SQL-Abfragen und CSV-Export, nur lesend
 - Ordnergrößen auf Knopfdruck (Umschalt+Alt+Enter); unter Windows **Dieser PC** mit allen Laufwerken und Dateiattribute in der Spalte **Mode**
@@ -205,9 +206,9 @@ Der **Stern** im Pfadfeld lokaler und SFTP-Tabs macht den geöffneten Ordner mit
 
 Der Button **Werkzeuge** (drei Striche) in der Symbolleiste jedes lokalen oder SFTP-Fensters bündelt Ausschneiden, Kopieren und Einfügen, Ordnergrößen, Mehrfach-Umbenennen, Ordnervergleich, Dateimaske, versteckte Dateien, Zurück/Vor und Favoriten. Ist eine Dateimaske aktiv oder läuft eine Größenberechnung, ist der Button farbig hervorgehoben.
 
-Unter beiden Fenstern steht die **Funktionstastenleiste** mit F1 bis F10. Ein Klick wirkt wie die Taste auf das aktive Fenster; Tasten, die dort gerade nichts tun (etwa **F2** bei mehreren markierten Einträgen oder in einem Archiv), sind ausgegraut. Bei gedrückter **Umschalt**-Taste zeigt die Leiste die zweite Belegung von F4 (**Neue Datei**) und F8 (**Endgültig** löschen). In schmalen Fenstern zeigt sie nur noch die Tastennamen, der Tooltip nennt die Wirkung. **Funktionstastenleiste anzeigen** im Werkzeugmenü blendet sie aus; die Tasten funktionieren auch ohne Leiste. In lokalen und SFTP-Fenstern gelangen F1 bis F10 nicht an VS Code (F5 startet dort also kein Debugging, F1 öffnet nicht die Befehlspalette); in den anderen Tabarten bleiben sie wie gewohnt.
+Unter beiden Fenstern steht die **Funktionstastenleiste** mit F1 bis F10. Ein Klick wirkt wie die Taste auf das aktive Fenster; Tasten, die dort gerade nichts tun (etwa **F2** bei mehreren markierten Einträgen oder in einem Archiv), sind ausgegraut. Bei gedrückter **Umschalt**-Taste zeigt die Leiste die zweite Belegung von F4 (**Neue Datei**) und F8 (**Endgültig** löschen), bei gedrückter **Alt**-Taste die Alt-Belegung: **Alt+F1**/**Alt+F2** Verbindung links/rechts, **Alt+F5** Packen, **Alt+F7** Suchen, **Alt+F9** Entpacken. In schmalen Fenstern zeigt sie nur noch die Tastennamen, der Tooltip nennt die Wirkung. **Funktionstastenleiste anzeigen** im Werkzeugmenü blendet sie aus; die Tasten funktionieren auch ohne Leiste. In lokalen und SFTP-Fenstern gelangen F1 bis F10 und die Kürzel dieses Abschnitts nicht an VS Code (F5 startet dort also kein Debugging, F1 öffnet nicht die Befehlspalette); in den anderen Tabarten bleiben sie wie gewohnt.
 
-Die **Fußzeile** jedes lokalen und SFTP-Fensters zählt Dateien und Ordner und summiert ihre Größe. Sind Einträge markiert, steht der markierte Anteil hervorgehoben davor, etwa **2** / 13 Dateien, **0** / 9 Ordner, **46.1 KB** / 140.1 KB. Ordnergrößen zählen mit, sobald sie über das Werkzeugmenü berechnet wurden. Rechts nennt die Fußzeile ausgeblendete Einträge (Dateimaske, versteckte Dateien) und schreibgeschützte Archive; in **Dieser PC** steht die Zahl der Laufwerke.
+Die **Fußzeile** jedes lokalen und SFTP-Fensters zählt Dateien und Ordner und summiert ihre Größe. Sind Einträge markiert, steht der markierte Anteil hervorgehoben davor, etwa **2** / 13 Dateien, **0** / 9 Ordner, **46,1 KB** / 140,1 KB. Ordnergrößen zählen mit, sobald sie berechnet wurden. Rechts stehen der **freie Speicher** des Laufwerks (lokal immer, auf SFTP-Servern mit der OpenSSH-Erweiterung `statvfs`; unter 5 % farbig hervorgehoben), ausgeblendete Einträge (Dateimaske, versteckte Dateien) und schreibgeschützte Archive; in **Dieser PC** steht die Zahl der Laufwerke. Größen erscheinen überall im Zahlenformat der Oberflächensprache (Deutsch 46,1 KB, Englisch 46.1 KB).
 
 In der fokussierten Dateiliste gelten diese Tasten:
 
@@ -231,6 +232,38 @@ In der fokussierten Dateiliste gelten diese Tasten:
 | **Alt+Pfeil links/rechts** | Zurück/Vor im Verlauf des Tabs |
 | **Escape** | Laufendes Kopieren, Vergleichen oder Berechnen abbrechen |
 | **Tab** | Zur Liste des anderen Fensters wechseln |
+| **Einfg** | Eintrag markieren bzw. demarkieren und zur nächsten Zeile gehen |
+| **Leertaste** | Eintrag markieren bzw. demarkieren; bei Ordnern wird die Größe berechnet |
+| **Num +** / **Num −** | Nach Muster markieren bzw. demarkieren |
+| **Num \*** | Markierung der Dateien umkehren |
+| **Alt+F1** / **Alt+F2** | Verbindung oder Laufwerk links bzw. rechts wählen |
+| **Alt+F5** | Auswahl als ZIP auf die andere Seite packen |
+| **Alt+F7** | Dateien suchen |
+| **Alt+F9** | Ausgewählte Archive auf die andere Seite entpacken |
+| **Strg+U** | Seiten tauschen |
+| **Alt+=** | Gleichen Ordner im anderen Fenster öffnen |
+| **Strg/Cmd+D** | Favoriten |
+| **Strg+Q** | Schnellansicht ein/aus |
+
+### Markieren
+
+**Einfg** markiert den Eintrag unter der Markierungszeile (oder hebt die Markierung auf) und springt eine Zeile weiter – so lassen sich viele Einträge nacheinander auswählen. Die **Leertaste** markiert ebenso, bleibt aber in der Zeile und berechnet bei einem Ordner gleich seine Größe; das Ergebnis steht in der Spalte **Größe** und zählt in der Fußzeile mit. **Num +** fragt im Fenster nach einem Muster wie `*.log` oder `*.json;*.md` und markiert alle passenden Dateien, **Num −** hebt die Markierung passender Dateien auf. `*.*` steht für alle Dateien; ein Muster mit `/` am Ende (etwa `src/` oder `*/`) gilt für Ordner. **Num \*** kehrt die Markierung der Dateien um, Ordner bleiben unverändert. Alle drei Befehle stehen auch im Werkzeugmenü.
+
+### Packen und Entpacken
+
+**Alt+F5** (oder **Packen …** im Werkzeugmenü) packt die markierten Einträge samt Unterordnern als ZIP-Archiv in den Ordner der anderen Seite; der Name wird im Fenster abgefragt (vorgeschlagen: Name des Eintrags bzw. des Ordners mit `.zip`). Das funktioniert lokal und auf SFTP-Servern in beide Richtungen. Symbolischen Links wird nicht gefolgt, Dateien über 2 GB lassen sich nicht packen, ein vorhandenes Archiv wird nie überschrieben. **Alt+F9** (oder **Entpacken**) entpackt jedes markierte Archiv in einen neuen Ordner mit dem Namen des Archivs auf der anderen Seite, etwa `release.tar.gz` nach `release`; gibt es den Ordner schon, entsteht `release (2)`. Fortschritt und Abbruch (**Escape**) laufen über die Statuszeile.
+
+### Dateien suchen
+
+**Alt+F7** (oder **Dateien suchen …** im Werkzeugmenü) durchsucht den geöffneten lokalen oder SFTP-Ordner samt allen Unterordnern. Im Formular stehen ein **Name (Muster)** – mehrere Muster mit Semikolon, `*` für beliebige Zeichen – und optional ein **enthaltener Text**; dann werden nur Dateien bis 10 MB geprüft, Groß-/Kleinschreibung zählt nicht. Die Statuszeile zählt durchsuchte Ordner und Treffer, **Escape** bricht ab. Die Treffer erscheinen als filterbare Liste im Fenster (höchstens 2.000); die Auswahl öffnet den Ordner des Treffers und markiert ihn. Symbolischen Links wird nicht gefolgt, nicht lesbare Ordner werden übersprungen, Archive werden nicht durchsucht.
+
+### Schnellansicht
+
+**Strg+Q** (oder **Schnellansicht** im Werkzeugmenü) zeigt auf der anderen Seite laufend den Eintrag, auf dem die Markierungszeile steht: Textdateien (die ersten 256 KB), Bilder bis 8 MB, Binärdateien als Hex-Ansicht und bei Ordnern die Zahl der Einträge – auch innerhalb von Archiven und auf SFTP-Servern. Ein weiteres **Strg+Q** oder das **×** schließt sie; die Liste der anderen Seite bleibt dabei unverändert. Unter macOS ist es die Control-Taste, da Cmd+Q VS Code beendet.
+
+### Seiten tauschen, gleicher Ordner und Favoriten
+
+**Strg+U** tauscht die angezeigten Tabs beider Seiten. **Alt+=** öffnet den Ordner der aktiven Seite auch auf der anderen Seite – im dortigen Tab, wenn Art und Verbindung passen und er nicht angeheftet ist, sonst in einem neuen Tab. **Alt+F1** und **Alt+F2** öffnen die Verbindungs- und Laufwerksauswahl links bzw. rechts, **Strg/Cmd+D** das Favoritenmenü.
 
 ### Zwischen den Fenstern wechseln
 
@@ -272,9 +305,11 @@ Die Vorschau zeigt bisherigen und neuen Namen – die geänderte Stelle ist mark
 
 ### Archive (ZIP, RAR, 7z, TAR …)
 
-Archive in lokalen Ordnern öffnen sich per Doppelklick, **Enter** oder **F3** wie ein Ordner: ZIP und darauf aufbauende Formate (JAR, WAR, EAR, VSIX, NuGet, Wheel), RAR, 7z, TAR, TAR.GZ/TGZ, TAR.BZ2, TAR.XZ, TAR.ZST und CAB. Unterordner, Größen und Änderungszeiten werden angezeigt, **..** führt wieder hinaus. Dateien lassen sich ansehen und – auch als ganze Ordner – auf die andere Seite kopieren, ziehen oder über die Zwischenablage einfügen. Innerhalb des Archivs ist nichts änderbar: Bearbeiten, Löschen, Umbenennen, Verschieben und neue Einträge sind gesperrt. ZIP liest AIO Bridge selbst: gespeicherte und komprimierte (Deflate) Einträge einschließlich ZIP64; verschlüsselte Einträge nicht. Einträge, deren Name aus dem Archiv hinausführen würde, werden ignoriert.
+Archive öffnen sich per Doppelklick, **Enter** oder **F3** wie ein Ordner – in lokalen Ordnern, auf SFTP-Servern und auch, wenn sie selbst in einem Archiv liegen (etwa `release.zip` → `backup.tar.gz`): ZIP und darauf aufbauende Formate (JAR, WAR, EAR, VSIX, NuGet, Wheel), RAR, 7z, TAR, TAR.GZ/TGZ, TAR.BZ2, TAR.XZ, TAR.ZST und CAB. Unterordner, Größen und Änderungszeiten werden angezeigt, **..** führt wieder hinaus. Dateien lassen sich ansehen und – auch als ganze Ordner – auf die andere Seite kopieren, ziehen oder über die Zwischenablage einfügen. Innerhalb des Archivs ist nichts änderbar: Bearbeiten, Löschen, Umbenennen, Verschieben und neue Einträge sind gesperrt. ZIP liest AIO Bridge selbst: gespeicherte und komprimierte (Deflate) Einträge einschließlich ZIP64; verschlüsselte Einträge nicht. Einträge, deren Name aus dem Archiv hinausführen würde, werden ignoriert.
 
 Die übrigen Formate entpackt beim ersten Öffnen das Programm **bsdtar** (libarchive) vollständig in einen privaten temporären Ordner; währenddessen zeigt die Statuszeile **Archiv „…“ wird entpackt …**. Danach sind Blättern, Ansehen und Kopieren sofort möglich, bis sich die Archivdatei ändert. bsdtar gehört zu Windows 10 und 11 sowie zu macOS (ältere Windows-10-Stände lesen neuere RAR-Archive unter Umständen nicht); unter Linux liefert es das Paket `libarchive-tools`, ohne bsdtar lassen sich dort nur TAR-Formate öffnen. Die entpackten Dateien werden beim Beenden von VS Code gelöscht, Reste nach einem Absturz beim nächsten Öffnen eines Archivs. Verschlüsselte Archive werden nicht unterstützt; symbolische Links im Archiv erscheinen als Einträge, werden aber nicht geöffnet. Sehr große Archive brauchen beim ersten Öffnen entsprechend Zeit und Platz auf dem Systemlaufwerk.
+
+Archive auf SFTP-Servern lädt AIO Bridge beim ersten Öffnen einmal herunter (Statuszeile **Archiv „…“ wird vom Server geladen …**) und liest sie dann aus der lokalen Kopie, bis sich Größe oder Änderungszeit auf dem Server ändern; diese Kopien werden nach einem Tag beim nächsten Öffnen eines Archivs entfernt. Ein Archiv innerhalb eines Archivs wird beim Öffnen einmal in den privaten Ordner geschrieben (bis zu vier Ebenen tief). Packen und Entpacken beschreibt der Abschnitt **Packen und Entpacken**.
 
 ### Eingaben und Auswahllisten im Tab
 
