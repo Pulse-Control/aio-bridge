@@ -2,6 +2,19 @@
 
 Release notes are maintained in German. / Die Versionshinweise werden auf Deutsch gepflegt.
 
+## 0.1.130
+
+- **Funktionstastenleiste** unter beiden Fenstern mit **F1** Hilfe (Handbuch), **F2** Umbenennen, **F3** Ansehen, **F4** Bearbeiten, **F5** Kopieren, **F6** Verschieben, **F7** Neuer Ordner, **F8** Löschen, **F9** Werkzeugmenü und **F10** Einstellungen. Ein Klick wirkt auf das aktive Fenster, gerade nicht anwendbare Tasten sind ausgegraut; mit gedrückter **Umschalt**-Taste zeigt sie **Neue Datei** (Umschalt+F4) und **Endgültig** löschen (Umschalt+F8). In schmalen Fenstern bleiben nur die Tastennamen. Ausblendbar über **Funktionstastenleiste anzeigen** im Werkzeugmenü.
+- Neue Tasten **F1**, **F9**, **F10**, **Umschalt+F4** und **Umschalt+F8**. In lokalen und SFTP-Fenstern erreichen F1 bis F10 VS Code nicht mehr: **F5** startete bisher zusätzlich das Debugging, **F1** öffnete die Befehlspalette. Die Tasten wirken jetzt auch, wenn der Fokus auf der Symbolleiste des Fensters steht.
+- **Fußzeile** je lokalem und SFTP-Fenster: Anzahl der Dateien und Ordner und ihre Gesamtgröße, bei markierten Einträgen der markierte Anteil hervorgehoben davor. Berechnete Ordnergrößen zählen mit; ausgeblendete Einträge und schreibgeschützte Archive werden genannt, in **Dieser PC** die Zahl der Laufwerke.
+- **Archive** öffnen sich wie Ordner nicht mehr nur bei ZIP, sondern auch bei RAR, 7z, TAR, TAR.GZ/TGZ, TAR.BZ2, TAR.XZ, TAR.ZST und CAB sowie bei ZIP-basierten Formaten (JAR, WAR, EAR, VSIX, NuGet, Wheel). Die neuen Formate entpackt das in Windows 10/11 und macOS enthaltene **bsdtar** einmalig in einen privaten temporären Ordner (Fortschritt in der Statuszeile), der beim Beenden gelöscht wird; Einträge lassen sich ansehen und auf die andere Seite kopieren. Unter Linux wird dafür das Paket `libarchive-tools` benötigt.
+- Schlagwörter im Marketplace ergänzt: **twin**, **zip**, **rar** (neben **commander**).
+
+## 0.1.129
+
+- **Tab** wechselt von der Liste eines Fensters zur Liste des anderen, wie in klassischen Zwei-Fenster-Dateimanagern – in allen Tabarten mit Liste. Auswahl und markierte Zeile bleiben erhalten; ein im Zielfenster offenes Formular erhält den Fokus. **Umschalt+Tab** geht weiterhin rückwärts zu Symbolleiste, Pfadfeld und Tabs. In Eingabefeldern, Formularen, Menüs, beim Umbenennen und während der Einführung bleibt Tab unverändert.
+- **Escape** schließt über **Ansehen** oder **Bearbeiten** geöffnete Tabs (Text- und Hex-Ansicht, Bearbeiten lokaler und SFTP-Dateien, Vault-Secrets, Dateivergleich, Bildbetrachter), sobald keine Suche, kein Vorschlag, keine Auswahl und kein anderes Editor-Widget mehr offen ist. Ungespeicherte Änderungen fragt VS Code vorher ab. Abschaltbar über `aioBridge.escapeClosesEditors`.
+
 ## 0.1.128
 
 - **SQLite-Datenbanken** als neue Verbindungsart und eigener Tab: Eine lokale Datenbankdatei öffnet sich per Doppelklick direkt aus der Dateiliste (erkannt am Inhalt, nicht an der Endung), häufig genutzte Datenbanken lassen sich als Verbindung speichern. Tabellen und Ansichten mit Zeilenzahl, Inhalt in Seiten zu 100 Zeilen mit Filter über alle Spalten, Struktur mit Spalten, Indizes und `CREATE`-Anweisung, eigene SQL-Abfragen (höchstens 1.000 Zeilen) und CSV-Export. Die Datei wird nur lesend geöffnet.

@@ -44,8 +44,9 @@ The user interface and this manual are available in English and German. AIO Brid
 - Compact file rows with icons and tooltips
 - Upload and download files and complete folders
 - Cut, copy and paste through a clipboard and drag and drop between the panes, also between the local computer and SFTP
-- Tools menu with function keys F2–F8, recycle bin, renaming several entries, recursive folder sync, file mask, history and favorites
-- Open ZIP archives like folders and copy entries out
+- Function key bar F1–F10 and a footer with count and size of files, folders and the selection in each pane
+- Tools menu with recycle bin, renaming several entries, recursive folder sync, file mask, history and favorites
+- Open archives (ZIP, RAR, 7z, TAR, TAR.GZ and more) like folders and copy entries out
 - Image viewer that pages through all images of a folder, including SVG
 - SQLite databases (`.db`, `.sqlite` …) in a tab of their own: tables, content with a filter, structure, your own SQL queries and CSV export, read-only
 - Folder sizes on demand (Shift+Alt+Enter); on Windows **This PC** with all drives and file attributes in the **Mode** column
@@ -64,7 +65,7 @@ The connection picker sorts connections by their groups. When there are several 
 
 To change a connection, choose the pencil next to it or **Edit connection** in the context menu. The form is pre-filled with the current values; you can also change the group there. **Use as template** next to a remote or Vault connection opens a pre-filled form for a new connection with “(copy)” appended to the name. Passwords, key passphrases and Vault tokens are not carried over. This action is also available in the Command Palette. The trash can, the third action next to the pencil and the template, removes the saved connection and its saved credentials after confirmation. It is available for all connection types. Associated tabs, including pinned targets, are closed; if no other tab remains, the affected pane starts locally. Other connections and tabs are kept. Files, KDBX databases and server contents are not deleted. Cancelling leaves the connection and its tabs in place. When you delete an open KeePass connection from the picker, unsaved drafts are taken into account. These actions are also available in the Command Palette.
 
-Drag the **divider between the two panes** with the mouse or by touch to adjust the pane widths. Minimum sizes keep both panes usable. A **double-click** on the divider, or **Enter** while the divider has the focus, restores **50:50**. You can focus the divider with **Tab**; **Left/Right arrow** changes the width in small steps, **Shift** increases the step and **Home/End** jumps to the minimum or maximum split. **Escape** discards a drag that is in progress. In narrow windows the panes are stacked: the divider then changes their heights, on the keyboard with **Up/Down arrow**. The width and height splits are saved separately and restored when AIO Bridge is opened again. Switching tabs and resizing keep the existing input.
+Drag the **divider between the two panes** with the mouse or by touch to adjust the pane widths. Minimum sizes keep both panes usable. A **double-click** on the divider, or **Enter** while the divider has the focus, restores **50:50**. You can focus the divider with **Tab** from the toolbar of the left pane or **Shift+Tab** from the tab bar of the right pane; **Left/Right arrow** changes the width in small steps, **Shift** increases the step and **Home/End** jumps to the minimum or maximum split. **Escape** discards a drag that is in progress. In narrow windows the panes are stacked: the divider then changes their heights, on the keyboard with **Up/Down arrow**. The width and height splits are saved separately and restored when AIO Bridge is opened again. Switching tabs and resizing keep the existing input.
 
 **KeePass** uses a **lock** and **Vault** a **key** as its type icon. These icons are the same in tabs and in the connection picker. The key is a functional icon for secrets, not a HashiCorp Vault brand logo.
 
@@ -192,7 +193,7 @@ Files that another program has opened and locked (such as `ntuser.dat` in the us
 
 **Viewing** binary files: images, audio and video open in the VS Code preview. Other binary files such as DLL or EXE files open a read-only **hex view** as an editor tab – offset, 16 bytes in hex and the printable characters per line; find, select and copy work as in any editor. The first 2 MiB are shown; for SFTP files only this beginning is read. Whether a file is text or binary is decided by its first 8 KB: text in UTF-16 (like many Windows ini files) or with a byte order mark opens as text. The properties – on Windows the Windows dialog with version and publisher – remain in the context menu.
 
-**Images** (PNG, JPEG, GIF, BMP, WebP, AVIF, ICO and SVG) open in an image viewer of their own. **Left/Right arrow**, **Page Up/Down** and **Space** go to the previous or next image of the same folder – in the order the list is currently sorted –, **Home** and **End** jump to the first or last one. **0** fits the image into the window, **1** shows it at its actual size; double-clicking the image switches between the two. The file list selects the image shown. SVG files are shown as images; **Edit** still opens their text. A file ending in `.db` that is not an SQLite database opens as a file as before.
+**Images** (PNG, JPEG, GIF, BMP, WebP, AVIF, ICO and SVG) open in an image viewer of their own. **Left/Right arrow**, **Page Up/Down** and **Space** go to the previous or next image of the same folder – in the order the list is currently sorted –, **Home** and **End** jump to the first or last one. **0** fits the image into the window, **1** shows it at its actual size; double-clicking the image switches between the two. **Escape** closes the viewer. The file list selects the image shown. SVG files are shown as images; **Edit** still opens their text. A file ending in `.db` that is not an SQLite database opens as a file as before.
 
 Symbolic links and Windows junctions (local and via SFTP) as well as Windows shortcuts (`.lnk`) appear with their name in the link colour and a small chain symbol; the tooltip names the link target or “Windows shortcut”. Links with a missing target additionally keep the narrow yellow edge.
 
@@ -204,23 +205,40 @@ The **star** in the path field of local and SFTP tabs makes the open folder a fa
 
 The **Tools** button (three lines) in the toolbar of every local or SFTP pane combines cut, copy and paste, folder sizes, renaming several entries, folder comparison, file mask, hidden files, back/forward and favorites. While a file mask is active or a size calculation is running, the button is highlighted.
 
-In the focused file list these keys also apply:
+Below both panes is the **function key bar** with F1 to F10. A click acts like the key on the active pane; keys that do nothing there at the moment (such as **F2** with several marked entries or inside an archive) are greyed out. While **Shift** is held, the bar shows the second meaning of F4 (**New file**) and F8 (delete **Permanently**). In narrow windows it shows only the key names, and the tooltip names the action. **Show function key bar** in the tools menu hides it; the keys also work without the bar. In local and SFTP panes, F1 to F10 do not reach VS Code (so F5 does not start debugging and F1 does not open the Command Palette there); in the other tab types they keep their usual meaning.
+
+The **footer** of every local and SFTP pane counts files and folders and adds up their size. When entries are marked, the marked part is shown highlighted in front, for example **2** / 13 files, **0** / 9 folders, **46.1 KB** / 140.1 KB. Folder sizes count once they have been calculated through the tools menu. On the right, the footer names hidden entries (file mask, hidden files) and read-only archives; in **This PC** it shows the number of drives.
+
+In the focused file list these keys apply:
 
 | Key | Action |
 |---|---|
+| **F1** | Open the manual |
 | **F2** | Rename the selected entry directly in the row |
-| **F3** | View (opens folders and ZIP archives) |
+| **F3** | View (opens folders and archives) |
 | **F4** | Edit |
+| **Shift+F4** | New file |
 | **F5** | Copy the selection to the other side |
 | **F6** | Move the selection to the other side (with confirmation) |
 | **F7** | New folder |
 | **Ctrl/Cmd+M** | Rename several |
 | **F8** or **Delete** | Delete – local entries go to the recycle bin |
-| **Shift+Delete** | Delete permanently |
+| **Shift+F8** or **Shift+Delete** | Delete permanently |
+| **F9** | Open the tools menu |
+| **F10** | Open the AIO Bridge settings |
 | **Ctrl/Cmd+X/C/V** | Cut, copy, paste |
 | **Shift+Alt+Enter** | Calculate folder sizes |
 | **Alt+Left/Right** | Back/forward in the tab's history |
 | **Escape** | Stop a running copy, comparison or calculation |
+| **Tab** | Move to the list of the other pane |
+
+### Switching between the panes
+
+**Tab** moves the focus from the list of one pane to the list of the other – as in classic two-pane file managers. This applies to every tab type with a list (files, SFTP, Kubernetes, Vault, CloudWatch, Sentry, Entra, KeePass, SQLite). Selection and focused row of the target pane are kept; if a form, a password prompt or the **Rename several** workspace is open there, the focus lands in its first field. **Shift+Tab** deliberately does not switch but moves backwards as usual to the toolbar, path field and tabs above the list – so every control stays reachable by keyboard. In input fields, forms, menus, inline renaming, during the introduction and on buttons inside a row, Tab keeps its normal behaviour; row actions are also available from the context menu (**Shift+F10**).
+
+### Closing a view with Escape
+
+**Escape** closes tabs opened with **View** (F3) or **Edit** (F4) – text and hex view, editing local and SFTP files, Vault secrets, file comparison and the image viewer. In VS Code, Escape keeps its existing jobs first: while a search, a suggestion, parameter hints, a hover, a selection or several cursors are active, the first press closes or removes them, only the next one closes the tab. With unsaved changes VS Code asks first, as when closing with the mouse. Other editor tabs are not affected; a local file only counts until its tab opened with **Edit** is closed. The setting `aioBridge.escapeClosesEditors` (in the settings under **AIO Bridge › Escape Closes Editors**) turns this off. VS Code's own preview for audio and video is not covered; with extensions that use Escape themselves (such as Vim), closing does not apply while they are active.
 
 Deleting local entries moves them to the operating system's recycle bin; **Shift+Delete** (or Shift-clicking a row's delete button) deletes permanently. SFTP servers have no recycle bin; there, entries are deleted permanently after confirmation.
 
@@ -252,9 +270,11 @@ The preview shows the previous and new name – the changed part is highlighted 
 
 **Compare and sync folders …** compares the two open folders including subfolders by name, size and modification time (differences of up to two seconds count as equal). Then you can choose **Sync both sides**, **Copy to the right only**, **Copy to the left only** or **View differences**. Copying always goes towards the missing or older file; a folder that exists on one side only is copied with its content. Nothing is deleted. Files with the same time but a different size, and file/folder conflicts, are only listed. In **View differences**, a file that exists on both sides opens the VS Code comparison. Symbolic links are not followed; up to 50,000 entries per side are possible.
 
-### ZIP archives
+### Archives (ZIP, RAR, 7z, TAR …)
 
-ZIP files in local folders open like a folder by double-click, **Enter** or **F3**. Subfolders, sizes and modification times are shown, and **..** leads back out. Files can be viewed and – also as whole folders – copied, dragged or pasted to the other side. Nothing can be changed inside the archive: editing, deleting, renaming, moving and new entries are blocked. Stored and compressed (deflate) entries including ZIP64 are supported; encrypted entries are not. Entries whose name would lead outside the archive are ignored.
+Archives in local folders open like a folder by double-click, **Enter** or **F3**: ZIP and formats built on it (JAR, WAR, EAR, VSIX, NuGet, wheel), RAR, 7z, TAR, TAR.GZ/TGZ, TAR.BZ2, TAR.XZ, TAR.ZST and CAB. Subfolders, sizes and modification times are shown, and **..** leads back out. Files can be viewed and – also as whole folders – copied, dragged or pasted to the other side. Nothing can be changed inside the archive: editing, deleting, renaming, moving and new entries are blocked. AIO Bridge reads ZIP itself: stored and compressed (deflate) entries including ZIP64; encrypted entries are not supported. Entries whose name would lead outside the archive are ignored.
+
+The other formats are unpacked completely by **bsdtar** (libarchive) into a private temporary folder when first opened; meanwhile the status line shows **Unpacking archive “…” …**. After that, browsing, viewing and copying are immediate until the archive file changes. bsdtar is part of Windows 10 and 11 and of macOS (older Windows 10 builds may not read newer RAR archives); on Linux it comes with the `libarchive-tools` package, and without bsdtar only TAR formats can be opened there. The unpacked files are deleted when VS Code closes, leftovers after a crash the next time an archive is opened. Encrypted archives are not supported; symbolic links in the archive appear as entries but are not opened. Very large archives take corresponding time and space on the system drive the first time they are opened.
 
 ### Input and choice lists in the tab
 

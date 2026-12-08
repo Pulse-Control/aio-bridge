@@ -44,8 +44,9 @@ Die Oberfläche und dieses Handbuch gibt es auf Deutsch und Englisch. AIO Bridge
 - Kompakte Dateizeilen mit Symbolen und Tooltips
 - Dateien und vollständige Ordner hoch- und herunterladen
 - Ausschneiden, Kopieren und Einfügen über eine Zwischenablage sowie Drag-and-drop zwischen den Fenstern, auch zwischen lokalem Rechner und SFTP
-- Werkzeugmenü mit Funktionstasten F2–F8, Papierkorb, Mehrfach-Umbenennen, rekursivem Ordnerabgleich, Dateimaske, Verlauf und Favoriten
-- ZIP-Archive wie Ordner öffnen und Einträge herauskopieren
+- Funktionstastenleiste F1–F10 und Fußzeile mit Anzahl und Größe von Dateien, Ordnern und Auswahl je Fenster
+- Werkzeugmenü mit Papierkorb, Mehrfach-Umbenennen, rekursivem Ordnerabgleich, Dateimaske, Verlauf und Favoriten
+- Archive (ZIP, RAR, 7z, TAR, TAR.GZ und weitere) wie Ordner öffnen und Einträge herauskopieren
 - Bildbetrachter mit Blättern durch alle Bilder eines Ordners, auch SVG
 - SQLite-Datenbanken (`.db`, `.sqlite` …) als eigener Tab: Tabellen, Inhalte mit Filter, Struktur, eigene SQL-Abfragen und CSV-Export, nur lesend
 - Ordnergrößen auf Knopfdruck (Umschalt+Alt+Enter); unter Windows **Dieser PC** mit allen Laufwerken und Dateiattribute in der Spalte **Mode**
@@ -64,7 +65,7 @@ Die Verbindungsauswahl sortiert Verbindungen nach ihren Gruppen. Bestehende Verb
 
 Zum Ändern den Stift an einer Verbindung oder im Kontextmenü **Verbindung bearbeiten** wählen. Das Formular ist mit den bisherigen Werten vorbelegt; auch die Gruppenzuordnung lässt sich dort ändern. Über **Als Vorlage verwenden** neben einer Remote- oder Vault-Verbindung öffnet sich eine vorausgefüllte Neuanlage mit dem Namenszusatz „(Kopie)“. Passwörter, Schlüsselpassphrasen und Vault-Tokens werden nicht übernommen. Diese Aktion steht auch in der Befehlspalette bereit. Der Papierkorb als dritte Aktion neben Stift und Vorlage entfernt nach Bestätigung die gespeicherte Verbindung und ihre gespeicherten Zugangsdaten. Er steht für alle Verbindungstypen bereit. Zugehörige Tabs einschließlich angepinnter Ziele werden geschlossen; ohne weiteren Tab startet die betroffene Seite lokal. Andere Verbindungen und Tabs bleiben erhalten. Dateien, KDBX-Datenbanken und Serverinhalte werden nicht gelöscht. Abbrechen lässt Verbindung und Tabs bestehen. Beim Löschen einer geöffneten KeePass-Verbindung aus der Auswahlbox werden ungespeicherte Entwürfe berücksichtigt. Diese Aktionen stehen auch in der Befehlspalette bereit.
 
-Den **Trenner zwischen den beiden Seiten** mit Maus oder Touch ziehen, um die Pane-Breiten anzupassen. Mindestgrößen halten beide Seiten bedienbar. **Doppelklick** auf den Trenner oder **Enter** bei fokussiertem Trenner stellt **50:50** wieder her. Per **Tab** lässt sich der Trenner fokussieren; **Pfeil links/rechts** verändert die Breite in kleinen Schritten, **Umschalt** vergrößert den Schritt und **Pos1/Ende** springt zur jeweiligen Mindest-/Maximalaufteilung. **Escape** verwirft eine gerade laufende Ziehbewegung. In schmalen Fenstern stehen die Seiten untereinander: Der Trenner verändert dann ihre Höhen, per Tastatur mit **Pfeil hoch/runter**. Breiten- und Höhenaufteilung werden getrennt gespeichert und beim erneuten Öffnen wiederhergestellt. Tabwechsel und Größenänderungen erhalten die vorhandenen Eingaben.
+Den **Trenner zwischen den beiden Seiten** mit Maus oder Touch ziehen, um die Pane-Breiten anzupassen. Mindestgrößen halten beide Seiten bedienbar. **Doppelklick** auf den Trenner oder **Enter** bei fokussiertem Trenner stellt **50:50** wieder her. Per **Tab** aus der Symbolleiste des linken Fensters bzw. **Umschalt+Tab** aus der Tabzeile des rechten Fensters lässt sich der Trenner fokussieren; **Pfeil links/rechts** verändert die Breite in kleinen Schritten, **Umschalt** vergrößert den Schritt und **Pos1/Ende** springt zur jeweiligen Mindest-/Maximalaufteilung. **Escape** verwirft eine gerade laufende Ziehbewegung. In schmalen Fenstern stehen die Seiten untereinander: Der Trenner verändert dann ihre Höhen, per Tastatur mit **Pfeil hoch/runter**. Breiten- und Höhenaufteilung werden getrennt gespeichert und beim erneuten Öffnen wiederhergestellt. Tabwechsel und Größenänderungen erhalten die vorhandenen Eingaben.
 
 **KeePass** verwendet ein **Schloss**, **Vault** einen **Schlüssel** als Typsymbol. Diese Symbole sind in Tabs und Verbindungsauswahl einheitlich. Der Schlüssel ist ein Funktionssymbol für Secrets, kein HashiCorp-Vault-Markenlogo.
 
@@ -192,7 +193,7 @@ Dateien, die ein anderes Programm geöffnet und gesperrt hat (etwa `ntuser.dat` 
 
 **Ansehen** von Binärdateien: Bilder, Audio und Video öffnen sich in der Vorschau von VS Code. Andere Binärdateien wie DLL- oder EXE-Dateien öffnen eine schreibgeschützte **Hex-Ansicht** als Editor-Tab – Versatz, 16 Bytes in Hex und die lesbaren Zeichen je Zeile; Suchen, Markieren und Kopieren funktionieren wie in jedem Editor. Gezeigt werden die ersten 2 MiB, auch bei SFTP-Dateien wird nur dieser Anfang gelesen. Ob eine Datei Text oder binär ist, entscheiden die ersten 8 KB: Textdateien in UTF-16 (wie viele Windows-INI-Dateien) oder mit Byte-Order-Mark öffnen als Text. Die Eigenschaften – unter Windows der Dialog von Windows mit Version und Hersteller – stehen weiterhin im Kontextmenü.
 
-**Bilder** (PNG, JPEG, GIF, BMP, WebP, AVIF, ICO und SVG) öffnen beim Ansehen einen eigenen Bildbetrachter. **Pfeil links/rechts**, **Bild auf/ab** und die **Leertaste** blättern zum vorherigen bzw. nächsten Bild desselben Ordners – in der Reihenfolge, in der die Liste gerade sortiert ist –, **Pos1** und **Ende** springen zum ersten bzw. letzten. **0** passt das Bild ins Fenster ein, **1** zeigt es in Originalgröße; ein Doppelklick auf das Bild wechselt zwischen beiden. Die Dateiliste markiert jeweils das gezeigte Bild. SVG-Dateien werden als Bild gezeigt; **Bearbeiten** öffnet weiterhin ihren Text. Eine Datei mit der Endung `.db`, die keine SQLite-Datenbank ist, öffnet wie bisher als Datei.
+**Bilder** (PNG, JPEG, GIF, BMP, WebP, AVIF, ICO und SVG) öffnen beim Ansehen einen eigenen Bildbetrachter. **Pfeil links/rechts**, **Bild auf/ab** und die **Leertaste** blättern zum vorherigen bzw. nächsten Bild desselben Ordners – in der Reihenfolge, in der die Liste gerade sortiert ist –, **Pos1** und **Ende** springen zum ersten bzw. letzten. **0** passt das Bild ins Fenster ein, **1** zeigt es in Originalgröße; ein Doppelklick auf das Bild wechselt zwischen beiden. **Escape** schließt den Betrachter. Die Dateiliste markiert jeweils das gezeigte Bild. SVG-Dateien werden als Bild gezeigt; **Bearbeiten** öffnet weiterhin ihren Text. Eine Datei mit der Endung `.db`, die keine SQLite-Datenbank ist, öffnet wie bisher als Datei.
 
 Symbolische Links und Windows-Junctions (lokal und per SFTP) sowie Windows-Verknüpfungen (`.lnk`) erscheinen mit Namen in Link-Farbe und einem kleinen Kettensymbol; der Tooltip nennt das Linkziel bzw. „Windows-Verknüpfung“. Links mit fehlendem Ziel behalten zusätzlich den schmalen gelben Rand.
 
@@ -204,23 +205,40 @@ Der **Stern** im Pfadfeld lokaler und SFTP-Tabs macht den geöffneten Ordner mit
 
 Der Button **Werkzeuge** (drei Striche) in der Symbolleiste jedes lokalen oder SFTP-Fensters bündelt Ausschneiden, Kopieren und Einfügen, Ordnergrößen, Mehrfach-Umbenennen, Ordnervergleich, Dateimaske, versteckte Dateien, Zurück/Vor und Favoriten. Ist eine Dateimaske aktiv oder läuft eine Größenberechnung, ist der Button farbig hervorgehoben.
 
-In der fokussierten Dateiliste gelten außerdem diese Tasten:
+Unter beiden Fenstern steht die **Funktionstastenleiste** mit F1 bis F10. Ein Klick wirkt wie die Taste auf das aktive Fenster; Tasten, die dort gerade nichts tun (etwa **F2** bei mehreren markierten Einträgen oder in einem Archiv), sind ausgegraut. Bei gedrückter **Umschalt**-Taste zeigt die Leiste die zweite Belegung von F4 (**Neue Datei**) und F8 (**Endgültig** löschen). In schmalen Fenstern zeigt sie nur noch die Tastennamen, der Tooltip nennt die Wirkung. **Funktionstastenleiste anzeigen** im Werkzeugmenü blendet sie aus; die Tasten funktionieren auch ohne Leiste. In lokalen und SFTP-Fenstern gelangen F1 bis F10 nicht an VS Code (F5 startet dort also kein Debugging, F1 öffnet nicht die Befehlspalette); in den anderen Tabarten bleiben sie wie gewohnt.
+
+Die **Fußzeile** jedes lokalen und SFTP-Fensters zählt Dateien und Ordner und summiert ihre Größe. Sind Einträge markiert, steht der markierte Anteil hervorgehoben davor, etwa **2** / 13 Dateien, **0** / 9 Ordner, **46.1 KB** / 140.1 KB. Ordnergrößen zählen mit, sobald sie über das Werkzeugmenü berechnet wurden. Rechts nennt die Fußzeile ausgeblendete Einträge (Dateimaske, versteckte Dateien) und schreibgeschützte Archive; in **Dieser PC** steht die Zahl der Laufwerke.
+
+In der fokussierten Dateiliste gelten diese Tasten:
 
 | Taste | Wirkung |
 |---|---|
+| **F1** | Handbuch öffnen |
 | **F2** | Ausgewählten Eintrag direkt in der Zeile umbenennen |
-| **F3** | Ansehen (Ordner und ZIP-Archive öffnen) |
+| **F3** | Ansehen (Ordner und Archive öffnen) |
 | **F4** | Bearbeiten |
+| **Umschalt+F4** | Neue Datei |
 | **F5** | Auswahl auf die andere Seite kopieren |
 | **F6** | Auswahl auf die andere Seite verschieben (mit Rückfrage) |
 | **F7** | Neuer Ordner |
 | **Strg/Cmd+M** | Mehrfach umbenennen |
 | **F8** oder **Entf** | Löschen – lokal in den Papierkorb |
-| **Umschalt+Entf** | Endgültig löschen |
+| **Umschalt+F8** oder **Umschalt+Entf** | Endgültig löschen |
+| **F9** | Werkzeugmenü öffnen |
+| **F10** | Einstellungen von AIO Bridge öffnen |
 | **Strg/Cmd+X/C/V** | Ausschneiden, Kopieren, Einfügen |
 | **Umschalt+Alt+Enter** | Ordnergrößen berechnen |
 | **Alt+Pfeil links/rechts** | Zurück/Vor im Verlauf des Tabs |
 | **Escape** | Laufendes Kopieren, Vergleichen oder Berechnen abbrechen |
+| **Tab** | Zur Liste des anderen Fensters wechseln |
+
+### Zwischen den Fenstern wechseln
+
+**Tab** setzt den Fokus von der Liste eines Fensters auf die Liste des anderen – wie in klassischen Zwei-Fenster-Dateimanagern. Das gilt für alle Tabarten mit Liste (Dateien, SFTP, Kubernetes, Vault, CloudWatch, Sentry, Entra, KeePass, SQLite). Auswahl und markierte Zeile des Zielfensters bleiben erhalten; ist dort gerade ein Formular, eine Passwortabfrage oder der Arbeitsbereich **Mehrfach umbenennen** offen, landet der Fokus im ersten Feld. **Umschalt+Tab** wechselt bewusst nicht, sondern geht wie gewohnt rückwärts zu Symbolleiste, Pfadfeld und Tabs über der Liste – so bleiben alle Bedienelemente per Tastatur erreichbar. In Eingabefeldern, Formularen, Menüs, beim Umbenennen in der Zeile, während der Einführung und auf Knöpfen innerhalb einer Zeile behält Tab sein normales Verhalten; Zeilenaktionen sind außerdem über das Kontextmenü (**Umschalt+F10**) erreichbar.
+
+### Ansicht mit Escape schließen
+
+Tabs, die über **Ansehen** (F3) oder **Bearbeiten** (F4) geöffnet wurden – Text- und Hex-Ansicht, Bearbeiten lokaler und SFTP-Dateien, Vault-Secrets, Dateivergleich und der Bildbetrachter –, schließt **Escape**. Escape behält in VS Code zuerst seine bisherigen Aufgaben: Ist eine Suche, ein Vorschlag, eine Parameterhilfe, ein Hover, eine Auswahl oder sind mehrere Cursor aktiv, schließt bzw. hebt der erste Druck diese auf, erst der nächste schließt den Tab. Bei ungespeicherten Änderungen fragt VS Code wie beim Schließen per Maus nach. Andere Editor-Tabs sind nicht betroffen; eine lokale Datei zählt nur so lange dazu, bis ihr über **Bearbeiten** geöffneter Tab geschlossen ist. Die Einstellung `aioBridge.escapeClosesEditors` (in den Einstellungen unter **AIO Bridge › Escape Closes Editors**) schaltet das Verhalten ab. Nicht erfasst ist die VS-Code-eigene Vorschau für Audio und Video; bei Erweiterungen, die Escape selbst belegen (etwa Vim), greift das Schließen nicht, solange diese aktiv sind.
 
 Lokale Einträge landen beim Löschen im Papierkorb des Betriebssystems; **Umschalt+Entf** (oder Umschalt-Klick auf den Papierkorb einer Zeile) löscht endgültig. SFTP-Server haben keinen Papierkorb, dort wird nach Bestätigung endgültig gelöscht.
 
@@ -252,9 +270,11 @@ Die Vorschau zeigt bisherigen und neuen Namen – die geänderte Stelle ist mark
 
 **Ordner vergleichen und abgleichen …** vergleicht die beiden geöffneten Ordner samt Unterordnern nach Name, Größe und Änderungszeit (Abweichungen bis zwei Sekunden gelten als gleich). Danach stehen zur Wahl: **Beide Seiten abgleichen**, **Nur nach rechts kopieren**, **Nur nach links kopieren** oder **Unterschiede ansehen**. Kopiert wird jeweils in Richtung der fehlenden oder älteren Datei; ein Ordner, der nur auf einer Seite existiert, wird mitsamt Inhalt kopiert. Es wird nichts gelöscht. Dateien mit gleicher Zeit, aber anderer Größe sowie Datei/Ordner-Konflikte werden nur aufgelistet. In **Unterschiede ansehen** öffnet eine Datei, die auf beiden Seiten existiert, den VS-Code-Vergleich. Symbolischen Links wird nicht gefolgt; je Seite sind bis zu 50.000 Einträge möglich.
 
-### ZIP-Archive
+### Archive (ZIP, RAR, 7z, TAR …)
 
-ZIP-Dateien in lokalen Ordnern öffnen sich per Doppelklick, **Enter** oder **F3** wie ein Ordner. Unterordner, Größen und Änderungszeiten werden angezeigt, **..** führt wieder hinaus. Dateien lassen sich ansehen und – auch als ganze Ordner – auf die andere Seite kopieren, ziehen oder über die Zwischenablage einfügen. Innerhalb des Archivs ist nichts änderbar: Bearbeiten, Löschen, Umbenennen, Verschieben und neue Einträge sind gesperrt. Unterstützt werden gespeicherte und komprimierte (Deflate) Einträge einschließlich ZIP64; verschlüsselte Einträge nicht. Einträge, deren Name aus dem Archiv hinausführen würde, werden ignoriert.
+Archive in lokalen Ordnern öffnen sich per Doppelklick, **Enter** oder **F3** wie ein Ordner: ZIP und darauf aufbauende Formate (JAR, WAR, EAR, VSIX, NuGet, Wheel), RAR, 7z, TAR, TAR.GZ/TGZ, TAR.BZ2, TAR.XZ, TAR.ZST und CAB. Unterordner, Größen und Änderungszeiten werden angezeigt, **..** führt wieder hinaus. Dateien lassen sich ansehen und – auch als ganze Ordner – auf die andere Seite kopieren, ziehen oder über die Zwischenablage einfügen. Innerhalb des Archivs ist nichts änderbar: Bearbeiten, Löschen, Umbenennen, Verschieben und neue Einträge sind gesperrt. ZIP liest AIO Bridge selbst: gespeicherte und komprimierte (Deflate) Einträge einschließlich ZIP64; verschlüsselte Einträge nicht. Einträge, deren Name aus dem Archiv hinausführen würde, werden ignoriert.
+
+Die übrigen Formate entpackt beim ersten Öffnen das Programm **bsdtar** (libarchive) vollständig in einen privaten temporären Ordner; währenddessen zeigt die Statuszeile **Archiv „…“ wird entpackt …**. Danach sind Blättern, Ansehen und Kopieren sofort möglich, bis sich die Archivdatei ändert. bsdtar gehört zu Windows 10 und 11 sowie zu macOS (ältere Windows-10-Stände lesen neuere RAR-Archive unter Umständen nicht); unter Linux liefert es das Paket `libarchive-tools`, ohne bsdtar lassen sich dort nur TAR-Formate öffnen. Die entpackten Dateien werden beim Beenden von VS Code gelöscht, Reste nach einem Absturz beim nächsten Öffnen eines Archivs. Verschlüsselte Archive werden nicht unterstützt; symbolische Links im Archiv erscheinen als Einträge, werden aber nicht geöffnet. Sehr große Archive brauchen beim ersten Öffnen entsprechend Zeit und Platz auf dem Systemlaufwerk.
 
 ### Eingaben und Auswahllisten im Tab
 

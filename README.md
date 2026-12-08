@@ -15,7 +15,7 @@ AIO Bridge is a dual-pane explorer for Visual Studio Code. Each pane has its own
 **Two panes, many tabs**
 
 - Independent tabs per side with their own connection and path. Tabs can be pinned, renamed and reordered, and are restored with the window.
-- Adjustable splitter, keyboard navigation, type-to-select, multi-selection and context menus.
+- Adjustable splitter, keyboard navigation (Tab switches panes, Escape closes view and edit tabs), type-to-select, multi-selection and context menus.
 - All tables offer resizable and reorderable columns and sorting by any column.
 
 **Local files and SFTP**
@@ -23,7 +23,9 @@ AIO Bridge is a dual-pane explorer for Visual Studio Code. Each pane has its own
 - View files read-only or edit them in the VS Code editor. Remote changes are written back on save.
 - Copy and move files and whole folders between local folders and SFTP servers, or between two servers, also with cut, copy and paste (Ctrl+X/C/V).
 - Calculate folder sizes on demand (Shift+Alt+Enter). On Windows: **This PC** with all drives, and file attributes in the **Mode** column.
-- Tools menu with function keys (F2–F8), recycle bin, drag and drop, renaming several entries with masks and a live preview, recursive folder comparison and sync, file mask, hidden files, back/forward and favorites. ZIP archives open like read-only folders.
+- Function key bar F1–F10 as in classic twin-panel commanders, and a footer per pane with the number and size of files, folders and the selection.
+- Tools menu with recycle bin, drag and drop, renaming several entries with masks and a live preview, recursive folder comparison and sync, file mask, hidden files, back/forward and favorites.
+- Archives open like read-only folders: ZIP, RAR, 7z, TAR, TAR.GZ and more.
 - Viewer for binary files (hex view) and images, paging through the images of a folder, including SVG.
 - **SQLite** databases (`.db`, `.sqlite` …) in their own tab: tables and views, content with a filter, structure, your own SQL queries and CSV export, read-only.
 - Create, rename, duplicate and delete entries, show properties and permissions, compare two files in the diff editor.
@@ -145,7 +147,7 @@ AIO Bridge ist ein Zwei-Fenster-Explorer für Visual Studio Code. Jede Seite hat
 **Zwei Fenster, viele Tabs**
 
 - Unabhängige Tabs je Seite mit eigener Verbindung und eigenem Pfad. Tabs lassen sich anpinnen, umbenennen und sortieren und werden mit dem Fenster wiederhergestellt.
-- Verschiebbarer Splitter, Tastaturnavigation, Auswahl beim Tippen, Mehrfachauswahl und Kontextmenüs.
+- Verschiebbarer Splitter, Tastaturnavigation (Tab wechselt das Fenster, Escape schließt Ansehen- und Bearbeiten-Tabs), Auswahl beim Tippen, Mehrfachauswahl und Kontextmenüs.
 - Alle Tabellen bieten verstellbare Spaltenbreiten, verschiebbare Spalten und Sortierung über jeden Spaltenkopf.
 
 **Lokale Dateien und SFTP**
@@ -153,7 +155,9 @@ AIO Bridge ist ein Zwei-Fenster-Explorer für Visual Studio Code. Jede Seite hat
 - Dateien schreibgeschützt ansehen oder im VS-Code-Editor bearbeiten. Änderungen an entfernten Dateien werden beim Speichern zurückgeschrieben.
 - Dateien und ganze Ordner zwischen lokalen Ordnern und SFTP-Servern oder zwischen zwei Servern kopieren und verschieben, auch über Ausschneiden, Kopieren und Einfügen (Strg+X/C/V).
 - Ordnergrößen auf Knopfdruck berechnen (Umschalt+Alt+Enter). Unter Windows: **Dieser PC** mit allen Laufwerken und Dateiattribute in der Spalte **Mode**.
-- Werkzeugmenü mit Funktionstasten (F2–F8), Papierkorb, Drag-and-drop, Mehrfach-Umbenennen mit Masken und Live-Vorschau, rekursivem Ordnervergleich und -abgleich, Dateimaske, versteckten Dateien, Zurück/Vor und Favoriten. ZIP-Archive öffnen sich wie schreibgeschützte Ordner.
+- Funktionstastenleiste F1–F10 wie in klassischen Zwei-Fenster-Dateimanagern und je Fenster eine Fußzeile mit Anzahl und Größe von Dateien, Ordnern und Auswahl.
+- Werkzeugmenü mit Papierkorb, Drag-and-drop, Mehrfach-Umbenennen mit Masken und Live-Vorschau, rekursivem Ordnervergleich und -abgleich, Dateimaske, versteckten Dateien, Zurück/Vor und Favoriten.
+- Archive öffnen sich wie schreibgeschützte Ordner: ZIP, RAR, 7z, TAR, TAR.GZ und weitere.
 - Ansicht für Binärdateien (Hex) und Bilder mit Blättern durch die Bilder eines Ordners, auch SVG.
 - **SQLite**-Datenbanken (`.db`, `.sqlite` …) im eigenen Tab: Tabellen und Ansichten, Inhalte mit Filter, Struktur, eigene SQL-Abfragen und CSV-Export, nur lesend.
 - Einträge anlegen, umbenennen, duplizieren und löschen, Eigenschaften und Rechte anzeigen, zwei Dateien im Diffeditor vergleichen.
